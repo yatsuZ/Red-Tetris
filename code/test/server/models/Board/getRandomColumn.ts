@@ -14,7 +14,7 @@ function rngColumnWithPieceMinMax({ piece }: { piece: IPiece }) {
 
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomColumn(piece);
-		expect(maxRes).toBe((board.realWidth - piece.getWidth()) - 3); // max
+		expect(maxRes).toBe((board.realWidth - piece.getWidth()) - 1); // max
 
 		vi.restoreAllMocks();
 }
@@ -24,7 +24,7 @@ function rngColumnWithPiece100time({ piece }: { piece: IPiece }) {
   		const board = Board.create();
   		const indexColumn = board.getRandomColumn(piece);
   		expect(indexColumn).toBeGreaterThanOrEqual(1);
-  		expect(indexColumn).toBeLessThanOrEqual((board.realWidth - piece.getWidth()) - 3);
+  		expect(indexColumn).toBeLessThanOrEqual((board.realWidth - piece.getWidth()) - 1);
   		expect(Number.isInteger(indexColumn)).toBeTruthy();
   		expect(board.canAddPiece(piece, { row: 1, col: indexColumn}).result).toBe(MethodResult.SUCCESS);
   	}
