@@ -286,8 +286,8 @@ export class Board implements IBoard {
 	}
 
 	getRandomLine(piece?: IPiece): number {
-		if (piece === undefined)  return getRandomInt(1, this.realHeight - 2);
-		return getRandomInt(1, (this.realHeight - piece.getHeight()) - 1);
+		if (piece === undefined) return getRandomInt(1, this.realHeight - 2);
+		return getRandomInt(1, this.realHeight - piece.getHeight() - 1);
 	}
 
 	// =====================================================
@@ -313,6 +313,6 @@ export class Board implements IBoard {
 
 	getRandomColumn(piece?: IPiece): number {
 		if (piece === undefined) return getRandomInt(1, this.realWidth - 2);
-		return getRandomInt(1, (this.realWidth - piece.getWidth()) - 1);
+		return getRandomInt(1, this.realWidth - piece.getWidth() - 1);
 	}
 }

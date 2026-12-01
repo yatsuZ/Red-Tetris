@@ -6,15 +6,15 @@ import { ALL_SHAPES, ORIENTATION_SYMBOLS } from '../../../../src/server/constant
 import { Piece } from '../../../../src/server/models/Piece.js';
 
 function rngLineWithPieceMinMax({ piece }: { piece: IPiece }) {
-		const board = Board.create();
+	const board = Board.create();
 
-		vi.spyOn(Math, 'random').mockReturnValue(0);
-		const minRes = board.getRandomLine(piece);
-		expect(minRes).toBe(1);
+	vi.spyOn(Math, 'random').mockReturnValue(0);
+	const minRes = board.getRandomLine(piece);
+	expect(minRes).toBe(1);
 
-		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
-		const maxRes = board.getRandomLine(piece);
-		expect(maxRes).toBe((board.realHeight - piece.getHeight()) - 1);
+	vi.spyOn(Math, 'random').mockReturnValue(0.9999);
+	const maxRes = board.getRandomLine(piece);
+	expect(maxRes).toBe(board.realHeight - piece.getHeight() - 1);
 }
 
 function rngLineWithPiece1000time({ piece }: { piece: IPiece }) {
@@ -22,16 +22,14 @@ function rngLineWithPiece1000time({ piece }: { piece: IPiece }) {
 		const board = Board.create();
 		const indexLine = board.getRandomLine(piece);
 		expect(indexLine).toBeGreaterThanOrEqual(1);
-		expect(indexLine).toBeLessThanOrEqual((board.realHeight - piece.getHeight()) - 1);
+		expect(indexLine).toBeLessThanOrEqual(board.realHeight - piece.getHeight() - 1);
 		expect(Number.isInteger(indexLine)).toBeTruthy();
-		expect(board.canAddPiece(piece, { row: indexLine, col: 1}).result).toBe(MethodResult.SUCCESS);
+		expect(board.canAddPiece(piece, { row: indexLine, col: 1 }).result).toBe(MethodResult.SUCCESS);
 	}
 }
 
-
 export function testGetRandomLine() {
-
-	afterEach(() => vi.restoreAllMocks())
+	afterEach(() => vi.restoreAllMocks());
 
 	it('Reste dans les bornes (1000 tirages)', () => {
 		for (let i = 0; i < 1000; i++) {
@@ -58,20 +56,20 @@ export function testGetRandomLine() {
 
 	const turnCount: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3] as const;
 
-	const allPieces: { 
+	const allPieces: {
 		piece: IPiece;
 		shape: IPiece['shape'];
-		arrow: string }[] =
-		turnCount.flatMap((tour) =>
-			ALL_SHAPES.map((shape) => (
-				{
-					piece: new Piece(shape, {row : 1, col :1}, tour),
-					shape: shape,
-					arrow: ORIENTATION_SYMBOLS[tour]
-				}
-			)),
-		);
+		arrow: string;
+	}[] = turnCount.flatMap((tour) =>
+		ALL_SHAPES.map((shape) => ({
+			piece: new Piece(shape, { row: 1, col: 1 }, tour),
+			shape: shape,
+			arrow: ORIENTATION_SYMBOLS[tour],
+		})),
+	);
 	it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngLineWithPieceMinMax);
-	it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngLineWithPiece1000time);
-
+	it.each(allPieces)(
+		"Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée",
+		rngLineWithPiece1000time,
+	);
 }

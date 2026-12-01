@@ -6,31 +6,30 @@ import { ALL_SHAPES, ORIENTATION_SYMBOLS } from '../../../../src/server/constant
 import { Piece } from '../../../../src/server/models/Piece.js';
 
 function rngColumnWithPieceMinMax({ piece }: { piece: IPiece }) {
-		const board = Board.create();
+	const board = Board.create();
 
-		vi.spyOn(Math, 'random').mockReturnValue(0);
-		const minRes = board.getRandomColumn(piece);
-		expect(minRes).toBe(1);
+	vi.spyOn(Math, 'random').mockReturnValue(0);
+	const minRes = board.getRandomColumn(piece);
+	expect(minRes).toBe(1);
 
-		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
-		const maxRes = board.getRandomColumn(piece);
-		expect(maxRes).toBe((board.realWidth - piece.getWidth()) - 1);
-
+	vi.spyOn(Math, 'random').mockReturnValue(0.9999);
+	const maxRes = board.getRandomColumn(piece);
+	expect(maxRes).toBe(board.realWidth - piece.getWidth() - 1);
 }
 
 function rngColumnWithPiece1000time({ piece }: { piece: IPiece }) {
-  	for (let i = 0; i < 1000; i++) {
-  		const board = Board.create();
-  		const indexColumn = board.getRandomColumn(piece);
-  		expect(indexColumn).toBeGreaterThanOrEqual(1);
-  		expect(indexColumn).toBeLessThanOrEqual((board.realWidth - piece.getWidth()) - 1);
-  		expect(Number.isInteger(indexColumn)).toBeTruthy();
-  		expect(board.canAddPiece(piece, { row: 1, col: indexColumn}).result).toBe(MethodResult.SUCCESS);
-  	}
+	for (let i = 0; i < 1000; i++) {
+		const board = Board.create();
+		const indexColumn = board.getRandomColumn(piece);
+		expect(indexColumn).toBeGreaterThanOrEqual(1);
+		expect(indexColumn).toBeLessThanOrEqual(board.realWidth - piece.getWidth() - 1);
+		expect(Number.isInteger(indexColumn)).toBeTruthy();
+		expect(board.canAddPiece(piece, { row: 1, col: indexColumn }).result).toBe(MethodResult.SUCCESS);
+	}
 }
 
 export function testGetRandomColumn() {
-	afterEach(() => vi.restoreAllMocks())
+	afterEach(() => vi.restoreAllMocks());
 
 	it("Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", () => {
 		for (let i = 0; i < 1000; i++) {
@@ -53,25 +52,24 @@ export function testGetRandomColumn() {
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomColumn();
 		expect(maxRes).toBe(board.realWidth - 2);
-
 	});
 
-    const turnCount: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3] as const;
+	const turnCount: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3] as const;
 
-    const allPieces: { 
-        piece: IPiece;
-        shape: IPiece['shape'];
-        arrow: string }[] =
-        turnCount.flatMap((tour) =>
-            ALL_SHAPES.map((shape) => (
-                {
-                    piece: new Piece(shape, {row : 1, col :1}, tour),
-                    shape: shape,
-                    arrow: ORIENTATION_SYMBOLS[tour]
-                }
-            )),
-        );
-    it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngColumnWithPieceMinMax);
-    it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngColumnWithPiece1000time);
-    
+	const allPieces: {
+		piece: IPiece;
+		shape: IPiece['shape'];
+		arrow: string;
+	}[] = turnCount.flatMap((tour) =>
+		ALL_SHAPES.map((shape) => ({
+			piece: new Piece(shape, { row: 1, col: 1 }, tour),
+			shape: shape,
+			arrow: ORIENTATION_SYMBOLS[tour],
+		})),
+	);
+	it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngColumnWithPieceMinMax);
+	it.each(allPieces)(
+		"Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée",
+		rngColumnWithPiece1000time,
+	);
 }

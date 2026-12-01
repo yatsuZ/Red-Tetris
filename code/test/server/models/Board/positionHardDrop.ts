@@ -13,18 +13,24 @@ const SHOW_BOARD = false;
 function emptyBoard({ piece }: { piece: IPiece }) {
 	// Arrange
 	const board = Board.create();
-	piece.position = { row: 1, col: board.getRandomColumn(piece) }
+	piece.position = { row: 1, col: board.getRandomColumn(piece) };
 	// Act
 	const resultHardDrop = board.positionHardDrop(piece, piece.position);
 
 	// Assert
-	if (SHOW_LOGS) {console.log(`=== Before canAddPiece ${piece.shape} en (row:${piece.position.row} col:${piece.position.col}) ===`);}
+	if (SHOW_LOGS) {
+		console.log(
+			`=== Before canAddPiece ${piece.shape} en (row:${piece.position.row} col:${piece.position.col}) ===`,
+		);
+	}
 	expect(resultHardDrop.result).toBe(MethodResult.SUCCESS);
-	expect(resultHardDrop.pos?.row).toBe((board.realHeight - piece.getHeight()) - 1);
+	expect(resultHardDrop.pos?.row).toBe(board.realHeight - piece.getHeight() - 1);
 	expect(resultHardDrop.pos?.col).toBe(piece.position.col);
 	const pos: Position = resultHardDrop.pos as Position;
 
-	if (SHOW_LOGS) {console.log(`=== canAddPiece ${piece.shape} en (row:${pos.row} col:${pos.col}) ===`);}
+	if (SHOW_LOGS) {
+		console.log(`=== canAddPiece ${piece.shape} en (row:${pos.row} col:${pos.col}) ===`);
+	}
 
 	const { matrix, result } = board.canAddPiece(piece, pos);
 
@@ -42,22 +48,26 @@ function fillBoard() {
 	const piece = new Piece('.', { row: 1, col: 1 });
 	let pos: Position;
 	// Act
-	for (let indexColumn = 1; indexColumn <= board.realWidth - 2; indexColumn++)
-	{
+	for (let indexColumn = 1; indexColumn <= board.realWidth - 2; indexColumn++) {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
-		for (let indexLine = 1; indexLine <= board.realHeight - 2; indexLine++)
-		{
+		for (let indexLine = 1; indexLine <= board.realHeight - 2; indexLine++) {
 			piece.position.row = 1;
 			piece.position.col = indexColumn;
-			if (SHOW_LOGS) {console.log(`=== Before canAddPiece ${piece.shape} en (row:${piece.position.row} col:${piece.position.col}) ===`);}
+			if (SHOW_LOGS) {
+				console.log(
+					`=== Before canAddPiece ${piece.shape} en (row:${piece.position.row} col:${piece.position.col}) ===`,
+				);
+			}
 			const resultHardDrop = board.positionHardDrop(piece, piece.position);
 
 			expect(resultHardDrop.result).toBe(MethodResult.SUCCESS);
-			expect(resultHardDrop.pos?.row).toBe((board.realHeight - piece.getHeight()) - indexLine);
+			expect(resultHardDrop.pos?.row).toBe(board.realHeight - piece.getHeight() - indexLine);
 			expect(resultHardDrop.pos?.col).toBe(piece.position.col);
 
 			pos = resultHardDrop.pos as Position;
-			if (SHOW_LOGS) {console.log(`=== canAddPiece ${piece.shape} en (row:${pos.row} col:${pos.col}) ===`);}
+			if (SHOW_LOGS) {
+				console.log(`=== canAddPiece ${piece.shape} en (row:${pos.row} col:${pos.col}) ===`);
+			}
 
 			const { matrix, result } = board.canAddPiece(piece, pos);
 
@@ -71,13 +81,12 @@ function fillBoard() {
 	expect(isBoardFull(board)).toBeTruthy();
 }
 
-function stack(cases : {piece: IPiece; expectedRow: number }[]) {
+function stack(cases: { piece: IPiece; expectedRow: number }[]) {
 	// Arrange
 	const board = Board.create();
 
 	// Act
-	cases.forEach(({ piece, expectedRow }, i) =>
-	{
+	cases.forEach(({ piece, expectedRow }, i) => {
 		if (SHOW_LOGS) console.log(`=== pièce ${i} : ${piece.shape} ===`);
 
 		const resultHardDrop = board.positionHardDrop(piece, piece.position);
@@ -100,7 +109,7 @@ function stack(cases : {piece: IPiece; expectedRow: number }[]) {
 function invalidPosition() {
 	// Arrange
 	const board = Board.create();
-	const piece = new Piece('.', { row: 0, col: 0});
+	const piece = new Piece('.', { row: 0, col: 0 });
 	// Act
 	const resultHardDrop = board.positionHardDrop(piece, piece.position);
 
@@ -112,13 +121,13 @@ function invalidPosition() {
 function justReadNoWrite() {
 	// Arrange
 	const board = Board.create();
-	const piece = new Piece('.', { row: 1, col: 1});
+	const piece = new Piece('.', { row: 1, col: 1 });
 	// Act
 	const resultHardDrop = board.positionHardDrop(piece, piece.position);
 
 	// Assert
 	expect(resultHardDrop.result).toBe(MethodResult.SUCCESS);
-	expect(resultHardDrop.pos?.row).toBe((board.realHeight - piece.getHeight()) - 1);
+	expect(resultHardDrop.pos?.row).toBe(board.realHeight - piece.getHeight() - 1);
 	expect(resultHardDrop.pos?.col).toBe(piece.position.col);
 	expect(isBoardEmpty(board)).toBeTruthy();
 }
@@ -126,7 +135,7 @@ function justReadNoWrite() {
 function errorCases() {
 	// Arrange
 	const board = Board.create();
-	const piece = new Piece('.', { row: 500, col: -5});
+	const piece = new Piece('.', { row: 500, col: -5 });
 	// Act
 	const resultHardDrop = board.positionHardDrop(piece, piece.position);
 
@@ -141,16 +150,14 @@ export function testPositionHardDrop(): void {
 	const allPieces: {
 		piece: IPiece;
 		shape: IPiece['shape'];
-		arrow: string }[] =
-		turnCount.flatMap((tour) =>
-			ALL_SHAPES.map((shape) => (
-				{
-					piece: new Piece(shape, {row : 1, col :1}, tour),
-					shape: shape,
-					arrow: ORIENTATION_SYMBOLS[tour]
-				})
-			)
-		);
+		arrow: string;
+	}[] = turnCount.flatMap((tour) =>
+		ALL_SHAPES.map((shape) => ({
+			piece: new Piece(shape, { row: 1, col: 1 }, tour),
+			shape: shape,
+			arrow: ORIENTATION_SYMBOLS[tour],
+		})),
+	);
 
 	const cases: { piece: IPiece; expectedRow: number }[] = [
 		{ piece: new Piece('I', { row: 1, col: 1 }, 2), expectedRow: 22 },
@@ -162,7 +169,7 @@ export function testPositionHardDrop(): void {
 		{ piece: new Piece('T', { row: 1, col: 5 }, 3), expectedRow: 14 },
 	];
 
-	it.each(allPieces)('On lache sur terrain vide avec la forme "$shape" direction $arrow', emptyBoard );
+	it.each(allPieces)('On lache sur terrain vide avec la forme "$shape" direction $arrow', emptyBoard);
 	it('Pièce empilée sur une autre', () => stack(cases));
 	it('Position de départ invalide', invalidPosition);
 	it("Empile jusqu'à remplir tout le terrain", fillBoard);
