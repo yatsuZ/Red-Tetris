@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { Board } from '../../../../src/server/models/Board.js';
 import { CellType, MethodResult } from '../../../../src/server/constants/board.js';
 import type { IPiece } from '../../../../src/server/types/IPiece.js';
@@ -10,16 +10,14 @@ function rngLineWithPieceMinMax({ piece }: { piece: IPiece }) {
 
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		const minRes = board.getRandomLine(piece);
-		expect(minRes).toBe(1); // min
+		expect(minRes).toBe(1);
 
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomLine(piece);
-		expect(maxRes).toBe((board.realHeight - piece.getHeight()) - 1); // max
-
-		vi.restoreAllMocks();
+		expect(maxRes).toBe((board.realHeight - piece.getHeight()) - 1);
 }
 
-function rngLineWithPiece100time({ piece }: { piece: IPiece }) {
+function rngLineWithPiece1000time({ piece }: { piece: IPiece }) {
 	for (let i = 0; i < 1000; i++) {
 		const board = Board.create();
 		const indexLine = board.getRandomLine(piece);
@@ -32,6 +30,9 @@ function rngLineWithPiece100time({ piece }: { piece: IPiece }) {
 
 
 export function testGetRandomLine() {
+
+	afterEach(() => vi.restoreAllMocks())
+
 	it('Reste dans les bornes (1000 tirages)', () => {
 		for (let i = 0; i < 1000; i++) {
 			const board = Board.create();
@@ -48,13 +49,11 @@ export function testGetRandomLine() {
 
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		const minRes = board.getRandomLine();
-		expect(minRes).toBe(1); // min
+		expect(minRes).toBe(1);
 
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomLine();
-		expect(maxRes).toBe(board.realHeight - 2); // max
-
-		vi.restoreAllMocks();
+		expect(maxRes).toBe(board.realHeight - 2);
 	});
 
 	const turnCount: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3] as const;
@@ -72,7 +71,7 @@ export function testGetRandomLine() {
 				}
 			)),
 		);
-	it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngLineWithPiece100time);
-	it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngLineWithPieceMinMax);
+	it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngLineWithPieceMinMax);
+	it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngLineWithPiece1000time);
 
 }

@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { Board } from '../../../../src/server/models/Board.js';
 import { CellType, MethodResult } from '../../../../src/server/constants/board.js';
 import type { IPiece } from '../../../../src/server/types/IPiece.js';
@@ -10,16 +10,15 @@ function rngColumnWithPieceMinMax({ piece }: { piece: IPiece }) {
 
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		const minRes = board.getRandomColumn(piece);
-		expect(minRes).toBe(1); // min
+		expect(minRes).toBe(1);
 
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomColumn(piece);
-		expect(maxRes).toBe((board.realWidth - piece.getWidth()) - 1); // max
+		expect(maxRes).toBe((board.realWidth - piece.getWidth()) - 1);
 
-		vi.restoreAllMocks();
 }
 
-function rngColumnWithPiece100time({ piece }: { piece: IPiece }) {
+function rngColumnWithPiece1000time({ piece }: { piece: IPiece }) {
   	for (let i = 0; i < 1000; i++) {
   		const board = Board.create();
   		const indexColumn = board.getRandomColumn(piece);
@@ -31,6 +30,8 @@ function rngColumnWithPiece100time({ piece }: { piece: IPiece }) {
 }
 
 export function testGetRandomColumn() {
+	afterEach(() => vi.restoreAllMocks())
+
 	it("Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", () => {
 		for (let i = 0; i < 1000; i++) {
 			const board = Board.create();
@@ -47,13 +48,12 @@ export function testGetRandomColumn() {
 
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		const minRes = board.getRandomColumn();
-		expect(minRes).toBe(1); // min
+		expect(minRes).toBe(1);
 
 		vi.spyOn(Math, 'random').mockReturnValue(0.9999);
 		const maxRes = board.getRandomColumn();
-		expect(maxRes).toBe(board.realWidth - 2); // max
+		expect(maxRes).toBe(board.realWidth - 2);
 
-		vi.restoreAllMocks();
 	});
 
     const turnCount: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3] as const;
@@ -72,6 +72,6 @@ export function testGetRandomColumn() {
             )),
         );
     it.each(allPieces)("Shape $shape — rotation $arrow - l'aléatoire est bien borné", rngColumnWithPieceMinMax);
-    it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngColumnWithPiece100time);
+    it.each(allPieces)("Shape $shape — rotation $arrow - Reste dans les bornes (1000 tirages) que l'aletoire est bien bornée", rngColumnWithPiece1000time);
     
 }
