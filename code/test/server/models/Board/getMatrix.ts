@@ -3,32 +3,32 @@ import { Board } from '../../../../src/server/models/Board.js';
 import { CellType } from '../../../../src/server/constants/board.js';
 
 function sameContent() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
-	// Act
+	// Action
 	const matrix = board.getMatrix();
-	// Assert
+	// Vérification
 	expect(matrix).toEqual(board.grid);
 	expect(matrix).not.toBe(board.grid);
 }
 
 function cellIsolation() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const matrix = board.getMatrix();
-	// Act — modifier une cellule de la copie
+	// Action — modifier une cellule de la copie
 	matrix[1]![1] = CellType.PIECE;
-	// Assert — le board ne doit pas être affecté
+	// Vérification — le board ne doit pas être affecté
 	expect(board.grid[1]![1]).toBe(CellType.EMPTY);
 }
 
 function toDataIsolation() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const data = board.toData();
-	// Act — modifier une cellule des données exportées
+	// Action — modifier une cellule des données exportées
 	data.grid[1]![1] = CellType.PIECE;
-	// Assert — le board ne doit pas être affecté
+	// Vérification — le board ne doit pas être affecté
 	expect(board.grid[1]![1]).toBe(CellType.EMPTY);
 }
 

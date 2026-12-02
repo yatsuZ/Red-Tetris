@@ -31,11 +31,11 @@ function defaut({
 	ref_Height: number;
 	ref_Width: number;
 }) {
-	// Arrange
+	// Préparation
 	const piece = new Piece(shape, { row: 0, col: 0 }, orientation);
-	// Act
+	// Action
 
-	// Assert
+	// Vérification
 	expect(piece.getHeight()).toBe(ref_Height);
 	expect(piece.getWidth()).toBe(ref_Width);
 }

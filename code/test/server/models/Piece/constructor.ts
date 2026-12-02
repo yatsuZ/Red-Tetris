@@ -13,11 +13,11 @@ function defaut({
 	position: Position;
 	rotation: 0 | 1 | 2 | 3;
 }) {
-	// Arrange
+	// Préparation
 	const piece = new Piece(shape, position, rotation);
-	// Act — (ici rien, on teste juste l'état initial)
+	// Action — (ici rien, on teste juste l'état initial)
 
-	// Assert
+	// Vérification
 	const ref: PieceData = {
 		shape: shape,
 		orientation: rotation,

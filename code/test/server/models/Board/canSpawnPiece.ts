@@ -8,7 +8,7 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function validSpawn() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 
@@ -17,15 +17,15 @@ function validSpawn() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const res = board.canSpawnPiece(piece);
 
-	// Assert
+	// Vérification
 	expect(res).toBe(MethodResult.SUCCESS);
 }
 
 function invalidSpawn() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 1, col: 4 });
 
@@ -36,10 +36,10 @@ function invalidSpawn() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const res = board.canSpawnPiece(piece);
 
-	// Assert
+	// Vérification
 	expect(res).toBe(MethodResult.FAIL);
 }
 
@@ -50,7 +50,7 @@ function errorGetWidth() {
 		});
 
 		it('renvoie ERROR si la largeur de la pièce vaut -1', () => {
-			// Arrange
+			// Préparation
 			const board = Board.create();
 			const piece = new Piece('O', { row: 0, col: 0 });
 
@@ -62,10 +62,10 @@ function errorGetWidth() {
 			// À partir d'ici, piece.getWidth() renvoie -1
 			vi.spyOn(piece, 'getMatrix').mockReturnValue([]);
 
-			// Act
+			// Action
 			const res = board.canSpawnPiece(piece);
 
-			// Assert
+			// Vérification
 			expect(res).toBe(MethodResult.ERROR);
 		});
 	});

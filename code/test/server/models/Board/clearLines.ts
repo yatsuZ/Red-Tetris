@@ -12,7 +12,7 @@ const SHOW_BOARD = false;
 // Piece 'O' = [[1,1],[1,1]] — 2x2
 
 function clearLinesValid() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const indexLines = [5, 8, 12];
 
@@ -27,7 +27,7 @@ function clearLinesValid() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const results = board.clearLines(indexLines);
 
 	if (SHOW_LOGS) {
@@ -38,7 +38,7 @@ function clearLinesValid() {
 		});
 	}
 
-	// Assert — chaque ligne retourne SUCCESS et est vidée
+	// Vérification — chaque ligne retourne SUCCESS et est vidée
 	results.forEach(({ indexLine, result }) => {
 		expect(result).toBe(MethodResult.SUCCESS);
 		const row = board.grid[indexLine]!;
@@ -51,7 +51,7 @@ function clearLinesValid() {
 }
 
 function clearLinesInvalid() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const indexLines = [0, board.realHeight - 1]; // mur haut et mur bas
 
@@ -59,7 +59,7 @@ function clearLinesInvalid() {
 		console.log(`=== clearLines invalide (${indexLines}) ===`);
 	}
 
-	// Act
+	// Action
 	const results = board.clearLines(indexLines);
 
 	if (SHOW_LOGS) {
@@ -68,14 +68,14 @@ function clearLinesInvalid() {
 		});
 	}
 
-	// Assert
+	// Vérification
 	results.forEach(({ indexLine: _, result }) => {
 		expect(result).toBe(MethodResult.ERROR);
 	});
 }
 
 function clearLinesMixed() {
-	// Arrange — indices valides et invalides melanges
+	// Préparation — indices valides et invalides melanges
 	const board = Board.create();
 	const piece = new Piece('O', { row: 6, col: 4 });
 	board.addPiece(piece, piece.position);
@@ -87,7 +87,7 @@ function clearLinesMixed() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const results = board.clearLines(indexLines);
 
 	if (SHOW_LOGS) {
@@ -96,7 +96,7 @@ function clearLinesMixed() {
 		results.forEach(({ indexLine, result }) => console.log(`clearLine(${indexLine}) = ${result}`));
 	}
 
-	// Assert
+	// Vérification
 	expect(results[0]?.result).toBe(MethodResult.ERROR); // index 0  -> ERROR
 	expect(results[1]?.result).toBe(MethodResult.SUCCESS); // index 6  -> SUCCESS
 	expect(results[2]?.result).toBe(MethodResult.ERROR); // index 23 -> ERROR

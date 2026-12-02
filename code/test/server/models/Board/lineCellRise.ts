@@ -10,7 +10,7 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function filledWithlineCellRiseEmpty() {
-	// create
+	// Préparation
 	const board = Board.create();
 
 	for (let i = 0; i < board.realHeight; i++) {
@@ -25,7 +25,7 @@ function filledWithlineCellRiseEmpty() {
 }
 
 function filledWithlineCellRise() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 
@@ -43,7 +43,7 @@ function filledWithlineCellRise() {
 }
 
 function failFilledWithlineCellRise() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 

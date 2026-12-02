@@ -5,11 +5,11 @@ import { getRandomInt } from '../../../../src/server/utils/rng.js';
 import { ALL_SHAPES, ORIENTATION_SYMBOLS, SHAPES } from '../../../../src/server/constants/shapes.js';
 
 function defaut({ shape, position, tour }: { shape: IPiece['shape']; position: Position; tour: 0 | 1 | 2 | 3 }) {
-	// Arrange
+	// Préparation
 	const piece = new Piece(shape, position, tour);
-	// Act
+	// Action
 
-	// Assert
+	// Vérification
 	const ref: PieceData = {
 		shape,
 		orientation: tour,

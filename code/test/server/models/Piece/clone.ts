@@ -13,20 +13,20 @@ function defaut({
 	position: Position;
 	rotation: 0 | 1 | 2 | 3;
 }) {
-	// Arrange
+	// Préparation
 	const piece = new Piece(shape, position, rotation);
 	const clonePiece: Piece = piece.clone();
 
-	// Assert
+	// Vérification
 	// Vérifie que ce ne sont pas les mêmes instances en mémoire
 	expect(piece).not.toBe(clonePiece);
 	expect(piece).toEqual(clonePiece);
 	expect(piece.orientation).toEqual(clonePiece.orientation);
 
-	// Act —
+	// Action
 	clonePiece.rotate();
 
-	// Assert
+	// Vérification
 	expect(piece.orientation).not.equal(clonePiece.orientation);
 }
 

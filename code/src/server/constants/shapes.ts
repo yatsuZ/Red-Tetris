@@ -126,3 +126,5 @@ export const SHAPES: Record<PieceShape, Rotations> = {
 };
 
 export const ORIENTATION_SYMBOLS = ['→', '↓', '←', '↑'] as const;
+
+export const ALL_ORIENTATIONS = [0, 1, 2, 3] as const;

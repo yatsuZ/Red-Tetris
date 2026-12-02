@@ -10,11 +10,11 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function filledWithPartialLines() {
-	// create
+	// Préparation
 	const board = Board.create();
 
 	for (let i = -1; i < board.realHeight + 1; i++) {
-		// Act
+		// Action
 		const res = board.createPartialLine(i);
 
 		// Vérification
@@ -27,7 +27,7 @@ function filledWithPartialLines() {
 }
 
 function failCreatePartialLine() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 
@@ -40,7 +40,7 @@ function failCreatePartialLine() {
 	}
 
 	for (let i = -1; i < board.realHeight + 1; i++) {
-		// Act
+		// Action
 		const res = board.createPartialLine(i);
 		// Vérification
 		if (i <= 0 || i >= board.realHeight - 1) expect(res).toBe(MethodResult.ERROR);
@@ -51,12 +51,12 @@ function failCreatePartialLine() {
 }
 
 function filledWithPartialLinesChosen() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const indexEmptyColumn: number = getRandomInt(1, board.realWidth - 2);
 
 	for (let i = -1; i < board.realHeight + 1; i++) {
-		// Act
+		// Action
 		const res = board.createPartialLine(i, indexEmptyColumn);
 		// Vérification
 		if (i <= 0 || i >= board.realHeight - 1) expect(res).toBe(MethodResult.ERROR);
@@ -74,12 +74,12 @@ function filledWithPartialLinesChosen() {
 }
 
 function failCreatePartialLineChosen() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const indexEmptyColumn: number = 0;
 
 	for (let i = -1; i < board.realHeight + 1; i++) {
-		// Act
+		// Action
 		const res = board.createPartialLine(i, indexEmptyColumn);
 		// Vérification
 		expect(res).toBe(MethodResult.ERROR);

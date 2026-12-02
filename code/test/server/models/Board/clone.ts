@@ -4,39 +4,39 @@ import { Board } from '../../../../src/server/models/Board.js';
 import { CellType, DEFAULT_HEIGHT_BOARD, DEFAULT_WIDTH_BOARD } from '../../../../src/server/constants/board.js';
 
 function sameData() {
-	// Arrange
+	// Préparation
 	const original = Board.create();
-	// Act
+	// Action
 	const clone = original.clone();
-	// Assert
+	// Vérification
 	expect(clone.toData()).toEqual(original.toData());
 }
 
 function differentInstance() {
-	// Arrange
+	// Préparation
 	const original = Board.create();
-	// Act
+	// Action
 	const clone = original.clone();
-	// Assert
+	// Vérification
 	expect(clone).not.toBe(original);
 }
 
 function matrixIsolation() {
-	// Arrange
+	// Préparation
 	const original = Board.create();
 	const clone = original.clone();
-	// Act — modifier une cellule intérieure (vide) du clone
+	// Action — modifier une cellule intérieure (vide) du clone
 	clone.grid[1]![1] = CellType.WALL;
-	// Assert — l'original ne doit pas être affecté
+	// Vérification — l'original ne doit pas être affecté
 	expect(original.grid[1]![1]).toBe(CellType.EMPTY);
 }
 
 function cloneCustomSize(w: number, h: number) {
-	// Arrange
+	// Préparation
 	const original = Board.create(h, w);
-	// Act
+	// Action
 	const clone = original.clone();
-	// Assert
+	// Vérification
 	expect(clone.toData()).toEqual(original.toData());
 }
 

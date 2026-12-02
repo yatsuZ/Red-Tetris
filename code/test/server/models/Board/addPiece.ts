@@ -12,7 +12,7 @@ const SHOW_LOGS = false;
 // Board defaut : realHeight=24, realWidth=12
 // Positions valides pour 'O' : x dans [1,21], y dans [1,9]
 function validPlacement(pos: Position) {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 
@@ -21,7 +21,7 @@ function validPlacement(pos: Position) {
 		showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const result = board.addPiece(piece, pos);
 
 	if (SHOW_LOGS) {
@@ -29,7 +29,7 @@ function validPlacement(pos: Position) {
 		showBoard(board.grid, 'ASCII');
 	}
 
-	// Assert
+	// Vérification
 	const row1 = board.grid[pos.row];
 	const row2 = board.grid[pos.row + 1];
 	if (row1 === undefined || row2 === undefined) throw new Error('position hors board');
@@ -43,7 +43,7 @@ function validPlacement(pos: Position) {
 }
 
 function overwritePreviousPiece() {
-	// Arrange — deux pièces O qui se chevauchent sur une colonne
+	// Préparation — deux pièces O qui se chevauchent sur une colonne
 	// O1 en (2,2) occupe : (2,2)(2,3)(3,2)(3,3)
 	// O2 en (2,3) occupe : (2,3)(2,4)(3,3)(3,4)  ← (2,3) et (3,3) déjà PIECE
 	const board = Board.create();
@@ -55,14 +55,14 @@ function overwritePreviousPiece() {
 		showBoard(board.grid, 'ASCII');
 	}
 
-	// Act — doit réussir sans throw même si des cellules sont déjà PIECE
+	// Action — doit réussir sans throw même si des cellules sont déjà PIECE
 	const result = board.addPiece(piece, { row: 2, col: 3 });
 	if (SHOW_LOGS) {
 		console.log('=== APRES 2eme addPiece (O en row:2 col:3) ===');
 		showBoard(board.grid, 'ASCII');
 	}
 
-	// Assert — les 6 cellules uniques des deux pièces sont toutes PIECE
+	// Vérification — les 6 cellules uniques des deux pièces sont toutes PIECE
 	const row2 = board.grid[2];
 	const row3 = board.grid[3];
 	if (row2 === undefined || row3 === undefined) throw new Error('position hors board');
@@ -77,23 +77,23 @@ function overwritePreviousPiece() {
 }
 
 function outOfBounds() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos = { row: -1, col: 1 };
 
-	// Assert
+	// Vérification
 	expect(() => board.addPiece(piece, pos)).toThrow('addPiece: out of bounds write');
 }
 
 function imbriquer() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece1 = new Piece('I', { row: 18, col: 1 }, 1);
 	const piece2 = new Piece('T', { row: 21, col: 1 }, 2);
 	const piece3 = new Piece('Z', { row: 21, col: 3 });
 
-	// Act
+	// Action
 	expect(board.addPiece(piece1, piece1.position)).toBe(MethodResult.SUCCESS);
 	if (SHOW_LOGS) {
 		showBoard(board.grid, 'ASCII');

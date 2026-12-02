@@ -12,7 +12,7 @@ const SHOW_BOARD = false;
 // Board par défaut : realHeight=24 (sol=ligne 23), realWidth=12 (murs col 0 et 11)
 
 function validPosition() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos: Position = { row: 5, col: 5 };
@@ -22,11 +22,11 @@ function validPosition() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const { matrix, result } = board.canAddPiece(piece, pos);
 	logCollisionMatrix(matrix, '  collision matrix:', SHOW_LOGS);
 
-	// Assert
+	// Vérification
 	expect(result).toBe(MethodResult.SUCCESS);
 	expect(matrix).toEqual([
 		[CollisionState.NO_COLLISION, CollisionState.NO_COLLISION],
@@ -35,7 +35,7 @@ function validPosition() {
 }
 
 function outOfBounds() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos: Position = { row: 100, col: 5 };
@@ -45,11 +45,11 @@ function outOfBounds() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const { matrix, result } = board.canAddPiece(piece, pos);
 	logCollisionMatrix(matrix, '  collision matrix:', SHOW_LOGS);
 
-	// Assert
+	// Vérification
 	expect(result).toBe(MethodResult.ERROR);
 	expect(matrix).toEqual([
 		[CollisionState.OUT_BOARD, CollisionState.OUT_BOARD],
@@ -58,7 +58,7 @@ function outOfBounds() {
 }
 
 function sideWallCollision() {
-	// Arrange — O en (5,0) : col 0 = mur gauche
+	// Préparation — O en (5,0) : col 0 = mur gauche
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos: Position = { row: 5, col: 0 };
@@ -68,11 +68,11 @@ function sideWallCollision() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const { matrix, result } = board.canAddPiece(piece, pos);
 	logCollisionMatrix(matrix, '  collision matrix:', SHOW_LOGS);
 
-	// Assert — col 0 = SIDE, col 1 = NO_COLLISION
+	// Vérification — col 0 = SIDE, col 1 = NO_COLLISION
 	expect(result).toBe(MethodResult.FAIL);
 	expect(matrix).toEqual([
 		[CollisionState.SIDE_COLLISION, CollisionState.NO_COLLISION],
@@ -81,7 +81,7 @@ function sideWallCollision() {
 }
 
 function groundCollision() {
-	// Arrange — O en (22,5) : ligne 23 = sol (realHeight-1)
+	// Préparation — O en (22,5) : ligne 23 = sol (realHeight-1)
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos: Position = { row: 22, col: 5 };
@@ -91,11 +91,11 @@ function groundCollision() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const { matrix, result } = board.canAddPiece(piece, pos);
 	logCollisionMatrix(matrix, '  collision matrix:', SHOW_LOGS);
 
-	// Assert — ligne 22 = NO_COLLISION, ligne 23 = sol
+	// Vérification — ligne 22 = NO_COLLISION, ligne 23 = sol
 	expect(result).toBe(MethodResult.FAIL);
 	expect(matrix).toEqual([
 		[CollisionState.NO_COLLISION, CollisionState.NO_COLLISION],
@@ -104,7 +104,7 @@ function groundCollision() {
 }
 
 function existingPieceCollision() {
-	// Arrange — on place d'abord une pièce, puis on vérifie la même position
+	// Préparation — on place d'abord une pièce, puis on vérifie la même position
 	const board = Board.create();
 	const piece = new Piece('O', { row: 0, col: 0 });
 	const pos: Position = { row: 5, col: 5 };
@@ -115,11 +115,11 @@ function existingPieceCollision() {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 	}
 
-	// Act
+	// Action
 	const { matrix, result } = board.canAddPiece(piece, pos);
 	logCollisionMatrix(matrix, '  collision matrix:', SHOW_LOGS);
 
-	// Assert
+	// Vérification
 	expect(result).toBe(MethodResult.FAIL);
 	expect(matrix).toEqual([
 		[CollisionState.PIECE_COLLISION, CollisionState.PIECE_COLLISION],
@@ -128,13 +128,13 @@ function existingPieceCollision() {
 }
 
 function imbriquer() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const piece1 = new Piece('I', { row: 18, col: 1 }, 1);
 	const piece2 = new Piece('T', { row: 21, col: 1 }, 2);
 	const piece3 = new Piece('Z', { row: 21, col: 3 });
 
-	// Act
+	// Action
 	expect(board.canAddPiece(piece1, piece1.position).result).toBe(MethodResult.SUCCESS);
 	expect(board.addPiece(piece1, piece1.position)).toBe(MethodResult.SUCCESS);
 	if (SHOW_LOGS) {

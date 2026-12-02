@@ -14,11 +14,11 @@ import {
 } from '../../../../src/server/constants/board.js';
 
 function defaut() {
-	// Arrange
+	// Préparation
 	const terrain = Board.create();
-	// Act — (ici rien, on teste juste l'état initial)
+	// Action — (ici rien, on teste juste l'état initial)
 
-	// Assert
+	// Vérification
 	const ref: BoardData = {
 		width: DEFAULT_WIDTH_BOARD,
 		height: DEFAULT_HEIGHT_BOARD,
@@ -60,7 +60,7 @@ export function testConstructor(): void {
 	});
 
 	it.each([
-		[heightTooSmall, 10, BoardInitError.HEIGHT_LOW], // [height, width, specificError]
+		[heightTooSmall, 10, BoardInitError.HEIGHT_LOW], // [hauteur, largeur, erreur attendue]
 		[heightTooHigh, 10, BoardInitError.HEIGHT_HIGH],
 		[20, widthTooSmall, BoardInitError.WIDTH_LOW],
 		[20, widthTooHigh, BoardInitError.WIDTH_HIGH],

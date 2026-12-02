@@ -10,34 +10,34 @@ const SHOW_BOARD = false;
 const LINE_SELECT = 1;
 
 function stateLine_error() {
-	// create
+	// Préparation
 	const board = Board.create();
 
-	// Vérification
+	// Action
 	const results = board.stateLine(-1);
 
-	// Assert
+	// Vérification
 	expect(results).toBe(LineState.ERROR);
 }
 
 function stateLine_empty() {
-	// create
+	// Préparation
 	const board = Board.create();
 
-	// Vérification
+	// Action
 	const results = board.stateLine(LINE_SELECT);
 
-	// Assert
+	// Vérification
 	expect(results).toBe(LineState.EMPTY);
 }
 
-// la dernier colonne est vide
+// la dernière colonne est vide
 function stateLine_partial() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: LINE_SELECT, col: 1 });
 
-	// Act
+	// Préparation — on remplit partiellement la ligne
 	for (let i = 0; i < 4; i++) {
 		board.addPiece(piece, piece.position);
 		piece.position.col += 2;
@@ -45,30 +45,30 @@ function stateLine_partial() {
 	piece.position.col -= 1;
 	board.addPiece(piece, piece.position);
 
-	// Vérification
+	// Action
 	const results = board.stateLine(LINE_SELECT);
 
 	if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
-	// Assert
+	// Vérification
 	expect(results).toBe(LineState.PARTIAL);
 }
 
 function stateLine_full() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('O', { row: LINE_SELECT, col: 1 });
 
-	// Act
+	// Préparation — on remplit toute la ligne
 	for (let i = 0; i < 5; i++) {
 		board.addPiece(piece, piece.position);
 		piece.position.col += 2;
 	}
 
-	// Vérification
+	// Action
 	const results = board.stateLine(LINE_SELECT);
 
 	if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
-	// Assert
+	// Vérification
 	expect(results).toBe(LineState.FULL);
 }
 

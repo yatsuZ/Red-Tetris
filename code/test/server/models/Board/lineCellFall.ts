@@ -10,7 +10,7 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function testLineCellFall_Empty_or_Full() {
-	// create
+	// Préparation
 	const board = Board.create();
 
 	expect(MethodResult.FAIL).toBe(board.lineCellFall());
@@ -23,7 +23,7 @@ function testLineCellFall_Empty_or_Full() {
 }
 
 function basic_lineCellFall() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('.', { row: 0, col: 0 });
 

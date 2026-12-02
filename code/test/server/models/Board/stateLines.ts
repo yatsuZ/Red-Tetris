@@ -32,22 +32,21 @@ function placePiece(board: Board) {
 // Lignes laissées vides : 2 5 6 12 13 14 15
 // Lignes invalides : -1 0 23 24 25
 function stateLines() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const Lines_Verif = [
 		-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
 	];
 
-	// Act
+	// Préparation — on place les pièces
 	placePiece(board);
 
 	if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 
-	// Vérification
+	// Action
 	const results = board.stateLines(Lines_Verif);
 
-	// Assert
-	// boucle for each results
+	// Vérification
 	for (const lineResult of results) {
 		if (FULL.includes(lineResult.indexLine)) expect(lineResult.state).toBe(LineState.FULL);
 		else if (PARTIAL.includes(lineResult.indexLine)) expect(lineResult.state).toBe(LineState.PARTIAL);

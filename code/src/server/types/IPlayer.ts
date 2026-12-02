@@ -32,12 +32,12 @@ export interface IPlayer extends PlayerData {
 	// Action jeux
 	// =====================================================
 
-	// permet de recuper la piece suivante pour currentPiece
+	// Récupère la pièce suivante pour currentPiece
 	nextPiece(): MethodResult;
-	// switch currentPiece avec heldPiece et si heldPiece est null alors on passe à next piece et heldPiece deviens current
+	// Échange currentPiece et heldPiece. Si heldPiece est null : currentPiece va dans heldPiece et on passe à la pièce suivante
 	holdPiece(): MethodResult;
-	// Deplace une piece
+	// Déplace la pièce
 	movePiece(action: PieceMove): MethodResult;
-	// Tourne une pieces
+	// Tourne la pièce
 	rotatePiece(): MethodResult;
 }

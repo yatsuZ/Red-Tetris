@@ -17,14 +17,14 @@ function defaut({
 	rotation: 0 | 1 | 2 | 3;
 	resultat: 0 | 1 | 2 | 3;
 }) {
-	// Arrange
+	// Préparation
 	const piece = new Piece(shape, position, rotation);
-	// Act
+	// Action
 	for (let index = 0; index < turnCount; index++) {
 		piece.rotate();
 	}
 
-	// Assert
+	// Vérification
 	const ref: PieceData = {
 		shape,
 		orientation: resultat,

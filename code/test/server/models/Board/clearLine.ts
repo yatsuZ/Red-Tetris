@@ -8,7 +8,7 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function clearLineValid() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const indexLine = 5;
 	const piece = new Piece('O', { row: indexLine, col: 4 });
@@ -27,7 +27,7 @@ function clearLineValid() {
 	expect(rowBefore[4]).toBe(CellType.PIECE);
 	expect(rowBefore[5]).toBe(CellType.PIECE);
 
-	// Act
+	// Action
 	const res = board.clearLine(indexLine);
 
 	if (SHOW_LOGS) console.log(`=== APRES clearLine(${indexLine}) ===`);
@@ -38,7 +38,7 @@ function clearLineValid() {
 		console.log(`board[${indexLine}][5] = ${board.grid[indexLine]?.[5]} (attendu: ${CellType.EMPTY})`);
 	}
 
-	// Assert
+	// Vérification
 	const rowAfter = board.grid[indexLine]!;
 	expect(res).toBe(MethodResult.SUCCESS);
 	// cellules interieures videes
@@ -50,7 +50,7 @@ function clearLineValid() {
 }
 
 function clearLineInvalid() {
-	// Arrange
+	// Préparation
 	const board = Board.create();
 	const overflowMax = board.realHeight - 1; // = 23, mur du bas
 	const overflowMin = 0; // = 0,  mur du haut
@@ -61,7 +61,7 @@ function clearLineInvalid() {
 		console.log(`overflowMin = ${overflowMin} (attendu: ERROR)`);
 	}
 
-	// Act
+	// Action
 	const res_MAX = board.clearLine(overflowMax);
 	const res_MIN = board.clearLine(overflowMin);
 	const res_MAX_WithOutVerif = board.clearLine(5000, false);
@@ -72,7 +72,7 @@ function clearLineInvalid() {
 		console.log(`res_MIN = ${res_MIN} (attendu: ${MethodResult.ERROR})`);
 	}
 
-	// Assert
+	// Vérification
 	expect(res_MAX).toBe(MethodResult.ERROR);
 	expect(res_MIN).toBe(MethodResult.ERROR);
 	expect(res_MAX_WithOutVerif).toBe(MethodResult.ERROR);

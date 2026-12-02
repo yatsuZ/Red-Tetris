@@ -8,26 +8,25 @@ const SHOW_LOGS = false;
 const SHOW_BOARD = false;
 
 function highestPointColumn_error() {
-	// create
+	// Préparation
 	const board = Board.create();
 
-	// Vérification
+	// Action
 	const results = board.highestPointColumn(0);
 
-	// Assert
+	// Vérification
 	expect(results).toBe(-1);
-	//
-	// create
+	// Préparation
 	(board as any).realHeight = 30;
 	expect(board.highestPointColumn(1)).toBe(-1);
 }
 
 function highestPointColumn_test() {
-	// create
+	// Préparation
 	const board = Board.create();
 	const piece = new Piece('.', { row: 0, col: 0 });
 
-	// Act
+	// Action
 	for (let i = 1; i < board.realWidth - 2; i++) {
 		if (SHOW_BOARD) showBoard(board.grid, 'ASCII');
 
@@ -48,13 +47,13 @@ function highestPointColumn_test() {
 }
 
 function highestPointColumn_nothing() {
-	// create
+	// Préparation
 	const board = Board.create();
 
-	// Vérification
+	// Action
 	const results = board.highestPointColumn(1);
 
-	// Assert
+	// Vérification
 	expect(results).toBe(board.realHeight - 1);
 }
 
