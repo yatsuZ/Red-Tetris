@@ -1,7 +1,7 @@
 import type { MethodResult } from '../constants/board.js';
 import type { PieceMove } from '../constants/player.js';
-import type { IBoard } from './IBoard.js';
-import type { IPiece } from './IPiece.js';
+import type { BoardData, IBoard } from './IBoard.js';
+import type { IPiece, PieceData } from './IPiece.js';
 
 // =====================================================
 // Attributs
@@ -12,15 +12,20 @@ export type PlayerData = {
 	name: string; // maximum 10 char
 	isAlive: boolean;
 
-	board: IBoard;
+	board: BoardData;
 
 	readonly seedPiece: number;
-	currentPiece: IPiece;
-	heldPiece: IPiece | null;
+	currentPiece: PieceData | null;
+	heldPiece: PieceData | null;
 	indexPiece: number;
 };
 
 export interface IPlayer extends PlayerData {
+
+	board: IBoard;
+	currentPiece: IPiece | null;
+	heldPiece: IPiece | null;
+
 	// =====================================================
 	// Création / accès
 	// =====================================================

@@ -6,3 +6,9 @@ export enum PieceMove {
 }
 
 export const MAX_NAME_LENGTH = 10;
+
+export enum PlayerInitError {
+	DEFAULT = 'Invalid input for Player.create. ',
+	NAME_SHORT = 'Cause: name too short.',
+	NAME_LONG = 'Cause: name too long.',
+}
