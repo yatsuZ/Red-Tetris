@@ -4,6 +4,7 @@ import type { IBoard } from "../types/IBoard.js";
 import type { IPiece } from "../types/IPiece.js";
 import type { IPlayer, PlayerData } from "../types/IPlayer.js";
 import { Board } from "./Board.js";
+import { Piece } from "./Piece.js";
 
 export class Player implements IPlayer {
     // =====================================================
@@ -29,11 +30,12 @@ export class Player implements IPlayer {
         this.id = data.id;
         this.name = data.name;
         this.isAlive = data.isAlive;
-        this.board = data.board;
         this.seedPiece = data.seedPiece;
-        this.currentPiece = data.currentPiece;
-        this.heldPiece = data.heldPiece;
         this.indexPiece = data.indexPiece;
+
+        this.board = Board.fromData(data.board);
+        this.currentPiece = data.currentPiece ? Piece.fromData(data.currentPiece) : null;
+        this.heldPiece = data.heldPiece ? Piece.fromData(data.heldPiece) : null;
     }
 
     static create(id: number, name: string, seedPiece: number): Player {
@@ -41,14 +43,11 @@ export class Player implements IPlayer {
             throw new Error(PlayerInitError.DEFAULT + PlayerInitError.NAME_SHORT);
         else if (name.length > MAX_NAME_LENGTH)
             throw new Error(PlayerInitError.DEFAULT + PlayerInitError.NAME_LONG);
-        
-        const board =  Board.create();
-
         const player = new Player({
         id : id , 
         name : name, 
         isAlive : true, 
-        board : board, 
+        board : Board.create().toData(), 
         seedPiece : seedPiece, 
         currentPiece : null, 
         heldPiece :  null, 
@@ -56,14 +55,26 @@ export class Player implements IPlayer {
 		return player;
     }
 
+    static fromData(data: PlayerData): Player {
+            return new Player(data);
+    }
+
     toData(): PlayerData {
-        throw new Error("Method not implemented.");
+            return {
+                    id: this.id,
+                    name: this.name,
+                    isAlive: this.isAlive,
+                    board: this.board.toData(),
+                    seedPiece: this.seedPiece,
+                    currentPiece: this.currentPiece ? this.currentPiece.toData() : null,
+                    heldPiece: this.heldPiece ? this.heldPiece.toData() : null,
+                    indexPiece: this.indexPiece,
+            };
     }
 
-    clone(): IPlayer {
-        throw new Error("Method not implemented.");
+    clone(): Player {
+            return Player.fromData(this.toData());
     }
-
 	// =====================================================
 	// Action jeux
 	// =====================================================

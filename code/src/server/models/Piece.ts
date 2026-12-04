@@ -20,6 +20,10 @@ export class Piece implements IPiece {
 		this.position = { ...position };
 	}
 
+	static fromData(data: PieceData): Piece {
+	        return new Piece(data.shape, data.position, data.orientation);
+	}
+
 	toData(): PieceData {
 		return {
 			shape: this.shape,
@@ -38,8 +42,7 @@ export class Piece implements IPiece {
 	}
 
 	clone(): Piece {
-		const selfData: PieceData = this.toData();
-		return new Piece(selfData.shape, { ...selfData.position }, selfData.orientation);
+		return Piece.fromData(this.toData());
 	}
 
 	getMatrix(): MatrixBin {
