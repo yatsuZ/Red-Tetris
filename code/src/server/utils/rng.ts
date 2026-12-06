@@ -13,7 +13,7 @@ export function getRandomInt(min: number, max: number): number {
  * Génère une seed (graine) : un entier aléatoire entre 0 et 2³² − 1 (entier 32 bits non signé)
  */
 export function generateSeed(): number {
-	return (getRandomInt(0, UINT32_MAX - 1));
+	return (getRandomInt(0, UINT32_MAX));
 }
 
 
