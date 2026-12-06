@@ -1,6 +1,11 @@
 import type { PieceShape, Rotations } from '../types/IPiece.js';
 
-export const ALL_SHAPES: PieceShape[] = ['I', 'J', 'L', 'O', 'S', 'T', 'Z', '.'];
+export const PLAYABLE_SHAPES: PieceShape[] = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
+
+export const SPECIAL_SHAPES: PieceShape[] = ['.'];
+
+export const ALL_SHAPES: PieceShape[] = [...PLAYABLE_SHAPES, ...SPECIAL_SHAPES];
+
 
 export const SHAPES: Record<PieceShape, Rotations> = {
 	I: [[[1, 1, 1, 1]], [[1], [1], [1], [1]], [[1, 1, 1, 1]], [[1], [1], [1], [1]]],
