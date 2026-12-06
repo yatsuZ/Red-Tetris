@@ -21,7 +21,7 @@ function makeData(): PlayerData {
 
 function createDefault() {
 	// Action
-	const player = Player.create(1, 'Alice', 42);
+	const player = Player.create(1, 42, 'Alice');
 	// Vérification
 	expect(player.id).toBe(1);
 	expect(player.name).toBe('Alice');
@@ -34,17 +34,29 @@ function createDefault() {
 	expect(player.board.toData()).toEqual(Board.create().toData());
 }
 
+function createDefaultName() {
+	// Action — pas de nom fourni
+	const player = Player.create(3, 42);
+	// Vérification
+	expect(player.name).toBe('Guest_3');
+}
+
+function createDefaultNameBigId() {
+	// Vérification — le nom par défaut doit être valide quel que soit l'id
+	expect(() => Player.create(1234567890, 42)).not.toThrow();
+}
+
 function createNameMaxLength() {
 	// Vérification — exactement MAX_NAME_LENGTH caractères : accepté
-	expect(() => Player.create(1, 'a'.repeat(MAX_NAME_LENGTH), 0)).not.toThrow();
+	expect(() => Player.create(1, 0, 'a'.repeat(MAX_NAME_LENGTH))).not.toThrow();
 }
 
 function createNameEmpty() {
-	expect(() => Player.create(1, '', 0)).toThrow(PlayerInitError.DEFAULT + PlayerInitError.NAME_SHORT);
+	expect(() => Player.create(1, 0, '')).toThrow(PlayerInitError.DEFAULT + PlayerInitError.NAME_SHORT);
 }
 
 function createNameTooLong() {
-	expect(() => Player.create(1, 'a'.repeat(MAX_NAME_LENGTH + 1), 0)).toThrow(
+	expect(() => Player.create(1, 0, 'a'.repeat(MAX_NAME_LENGTH + 1))).toThrow(
 		PlayerInitError.DEFAULT + PlayerInitError.NAME_LONG,
 	);
 }
@@ -86,6 +98,8 @@ function fromDataIsolation() {
 
 export function testConstructor(): void {
 	it('create initialise un joueur avec les valeurs par défaut', createDefault);
+	it('create sans nom donne "Guest_" + id', createDefaultName);
+	it('create sans nom reste valide avec un grand id', createDefaultNameBigId);
 	it(`create accepte un nom de ${MAX_NAME_LENGTH} caractères`, createNameMaxLength);
 	it('create refuse un nom vide', createNameEmpty);
 	it(`create refuse un nom de plus de ${MAX_NAME_LENGTH} caractères`, createNameTooLong);

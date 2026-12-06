@@ -5,7 +5,7 @@ export enum PieceMove {
 	HARD_DROP = 3,
 }
 
-export const MAX_NAME_LENGTH = 10;
+export const MAX_NAME_LENGTH = 16;
 
 export enum PlayerInitError {
 	DEFAULT = 'Invalid input for Player.create. ',

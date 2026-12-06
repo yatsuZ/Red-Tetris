@@ -38,7 +38,7 @@ export class Player implements IPlayer {
         this.heldPiece = data.heldPiece ? Piece.fromData(data.heldPiece) : null;
     }
 
-    static create(id: number, name: string, seedPiece: number): Player {
+    static create(id: number, seedPiece: number, name: string = "Guest_"+id): Player {
         if (name.length <= 0)
             throw new Error(PlayerInitError.DEFAULT + PlayerInitError.NAME_SHORT);
         else if (name.length > MAX_NAME_LENGTH)
