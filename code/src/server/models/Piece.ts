@@ -14,7 +14,8 @@ export class Piece implements IPiece {
 	// Création / accès
 	// =====================================================
 
-	constructor(shape: IPiece['shape'], position: Position, orientation: 0 | 1 | 2 | 3 = 0) {
+	// Position par défaut en (0, 0) : le board donne la vraie position au moment du spawn
+	constructor(shape: IPiece['shape'], position: Position = { row: 0, col: 0 }, orientation: 0 | 1 | 2 | 3 = 0) {
 		this.shape = shape;
 		this.orientation = orientation;
 		this.position = { ...position };

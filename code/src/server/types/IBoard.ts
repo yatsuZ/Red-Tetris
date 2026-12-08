@@ -33,6 +33,8 @@ export interface IBoard extends BoardData {
 	// Pièces
 	// =====================================================
 
+	// Retourne la position d'apparition d'une pièce (centrée, première ligne jouable). null si la largeur est invalide
+	getSpawnPosition(piece: IPiece): Position | null;
 	// Vérifie si une pièce peut apparaître. Retourne le résultat
 	canSpawnPiece(piece: IPiece): MethodResult;
 	// Vérifie si une pièce peut être placée. Retourne une matrice d'états (CollisionState) et le résultat global

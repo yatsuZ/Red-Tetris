@@ -1,7 +1,7 @@
 import type { MethodResult } from '../constants/board.js';
 import type { PieceMove } from '../constants/player.js';
 import type { BoardData, IBoard } from './IBoard.js';
-import type { IPiece, PieceData } from './IPiece.js';
+import type { IPiece, PieceData, PieceShape } from './IPiece.js';
 
 // =====================================================
 // Attributs

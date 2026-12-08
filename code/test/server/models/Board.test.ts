@@ -5,6 +5,7 @@ import { testGetMatrix } from './Board/getMatrix.js';
 import { testAddPiece } from './Board/addPiece.js';
 import { testCanAddPiece } from './Board/canAddPiece.js';
 import { testCanSpawnPiece } from './Board/canSpawnPiece.js';
+import { testGetSpawnPosition } from './Board/getSpawnPosition.js';
 import { testClearLine } from './Board/clearLine.js';
 import { testClearLines } from './Board/clearLines.js';
 import { testStateLine } from './Board/stateLine.js';
@@ -24,6 +25,7 @@ describe('Board', () => {
 	describe('getMatrix', testGetMatrix);
 	describe('addPiece', testAddPiece);
 	describe('canAddPiece', testCanAddPiece);
+	describe('getSpawnPosition', testGetSpawnPosition);
 	describe('canSpawnPiece', testCanSpawnPiece);
 	describe('clearLine', testClearLine);
 	describe('clearLines', testClearLines);

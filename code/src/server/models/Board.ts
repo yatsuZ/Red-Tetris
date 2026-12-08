@@ -94,18 +94,21 @@ export class Board implements IBoard {
 	// Pièces
 	// =====================================================
 
-	canSpawnPiece(piece: IPiece): MethodResult {
+	getSpawnPosition(piece: IPiece): Position | null {
 		const pieceWidth = piece.getWidth();
-		if (pieceWidth === -1) {
-			// throw new Error("canSpawnPiece : problème lors de la récupération de la largeur de la pièce");
-			return MethodResult.ERROR;
-		}
+		if (pieceWidth === -1) return null;
 
+		// Pièce centrée horizontalement (arrondi vers la droite), sur la première ligne jouable
 		const remainingSpace = this.width - pieceWidth;
 		const leftMargin = Math.ceil(remainingSpace / 2);
-		const spawnColumn = 1 + leftMargin;
+		return { row: 1, col: 1 + leftMargin };
+	}
 
-		return this.canAddPiece(piece, { row: 1, col: spawnColumn }).result;
+	canSpawnPiece(piece: IPiece): MethodResult {
+		const spawnPosition = this.getSpawnPosition(piece);
+		if (spawnPosition === null) return MethodResult.ERROR;
+
+		return this.canAddPiece(piece, spawnPosition).result;
 	}
 
 	canAddPiece(piece: IPiece, pos: Position): { matrix: Matrix<CollisionState>; result: MethodResult } {

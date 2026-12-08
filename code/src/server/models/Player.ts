@@ -1,8 +1,10 @@
 import type { MethodResult } from '../constants/board.js';
 import { MAX_NAME_LENGTH, PlayerInitError, type PieceMove } from '../constants/player.js';
+import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
-import type { IPiece } from '../types/IPiece.js';
+import type { IPiece, PieceShape } from '../types/IPiece.js';
 import type { IPlayer, PlayerData } from '../types/IPlayer.js';
+import { hashU32 } from '../utils/rng.js';
 import { Board } from './Board.js';
 import { Piece } from './Piece.js';
 
@@ -77,6 +79,12 @@ export class Player implements IPlayer {
 	// =====================================================
 	// Action jeux
 	// =====================================================
+
+	private pieceAt(index: number): PieceShape
+	{
+		const draw : number = hashU32(this.seedPiece + index) % 7;
+		return PLAYABLE_SHAPES[draw]!;
+	}
 
 	nextPiece(): MethodResult {
 		throw new Error('Method not implemented.');

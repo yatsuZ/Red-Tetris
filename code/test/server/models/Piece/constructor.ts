@@ -26,7 +26,18 @@ function defaut({
 	expect(piece.toData()).toEqual(ref);
 }
 
+function defaultPosition() {
+	// Préparation — sans position ni orientation
+	const piece = new Piece('T');
+
+	// Vérification — position (0, 0) et orientation 0 par défaut
+	expect(piece.position).toEqual({ row: 0, col: 0 });
+	expect(piece.orientation).toBe(0);
+}
+
 export function testConstructor(): void {
+	it('Sans position : (0, 0) et orientation 0 par défaut', defaultPosition);
+
 	const randomRotation: 0 | 1 | 2 | 3 = (getRandomInt(0, 3) % 4) as 0 | 1 | 2 | 3;
 
 	const randomPos: Position = { row: getRandomInt(-100, 100), col: getRandomInt(-100, 100) };
