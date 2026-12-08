@@ -21,7 +21,7 @@ export class Piece implements IPiece {
 	}
 
 	static fromData(data: PieceData): Piece {
-	        return new Piece(data.shape, data.position, data.orientation);
+		return new Piece(data.shape, data.position, data.orientation);
 	}
 
 	toData(): PieceData {

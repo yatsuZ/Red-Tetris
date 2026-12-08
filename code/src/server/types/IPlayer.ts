@@ -21,7 +21,6 @@ export type PlayerData = {
 };
 
 export interface IPlayer extends PlayerData {
-
 	board: IBoard;
 	currentPiece: IPiece | null;
 	heldPiece: IPiece | null;
