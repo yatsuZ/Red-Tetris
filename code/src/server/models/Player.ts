@@ -119,9 +119,18 @@ export class Player implements IPlayer {
 
 		return result;
 	}
+
 	holdPiece(): MethodResult {
-		throw new Error('Method not implemented.');
+		if (this.canHold === false || this.activePiece === null) return MethodResult.FAIL;
+
+		const previousHeld = this.heldShape;
+		this.heldShape = this.activePiece.shape;
+		this.canHold = false;
+
+		if (previousHeld !== null) return (this.spawnActivePiece(previousHeld));
+		return (this.nextPiece());
 	}
+
 	movePiece(action: PieceMove): MethodResult {
 		throw new Error('Method not implemented.');
 	}
