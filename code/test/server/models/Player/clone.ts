@@ -11,8 +11,10 @@ function makePlayer(): Player {
 		isAlive: true,
 		board: Board.create().toData(),
 		seedPiece: 99,
-		currentPiece: { shape: 'S', orientation: 0, position: { row: 2, col: 4 } },
-		heldPiece: { shape: 'O', orientation: 0, position: { row: 1, col: 1 } },
+		activePiece: { shape: 'S', orientation: 0, position: { row: 2, col: 4 } },
+		heldShape: 'O',
+		canHold: false,
+		nextShapes: ['I', 'J', 'L', 'O', 'T'],
 		indexPiece: 3,
 	};
 	return Player.fromData(data);
@@ -35,8 +37,8 @@ function differentInstances() {
 	// Vérification — le player et ses objets internes sont tous distincts
 	expect(clone).not.toBe(original);
 	expect(clone.board).not.toBe(original.board);
-	expect(clone.currentPiece).not.toBe(original.currentPiece);
-	expect(clone.heldPiece).not.toBe(original.heldPiece);
+	expect(clone.activePiece).not.toBe(original.activePiece);
+	expect(clone.nextShapes).not.toBe(original.nextShapes);
 }
 
 function boardIsolation() {
@@ -49,16 +51,24 @@ function boardIsolation() {
 	expect(original.board.grid[1]![1]).toBe(CellType.EMPTY);
 }
 
+function nextShapesIsolation() {
+	// Préparation
+	const original = makePlayer();
+	const clone = original.clone();
+	// Action
+	clone.nextShapes.shift();
+	// Vérification
+	expect(original.nextShapes).toEqual(['I', 'J', 'L', 'O', 'T']);
+}
+
 function pieceIsolation() {
 	// Préparation
 	const original = makePlayer();
 	const clone = original.clone();
 	// Action
-	clone.currentPiece!.rotate();
-	clone.heldPiece!.position.col = 8;
+	clone.activePiece!.rotate();
 	// Vérification
-	expect(original.currentPiece!.orientation).toBe(0);
-	expect(original.heldPiece!.position.col).toBe(1);
+	expect(original.activePiece!.orientation).toBe(0);
 }
 
 function primitivesIsolation() {
@@ -69,10 +79,14 @@ function primitivesIsolation() {
 	clone.name = 'Autre';
 	clone.isAlive = false;
 	clone.indexPiece = 10;
+	clone.heldShape = 'T';
+	clone.canHold = true;
 	// Vérification
 	expect(original.name).toBe('Clone');
 	expect(original.isAlive).toBe(true);
 	expect(original.indexPiece).toBe(3);
+	expect(original.heldShape).toBe('O');
+	expect(original.canHold).toBe(false);
 }
 
 export function testClone(): void {
@@ -80,5 +94,6 @@ export function testClone(): void {
 	it('Clone retourne des instances différentes (player, board, pièces)', differentInstances);
 	it("Modifier le board du clone ne touche pas l'original", boardIsolation);
 	it("Modifier les pièces du clone ne touche pas l'original", pieceIsolation);
+	it("Modifier nextShapes du clone ne touche pas l'original", nextShapesIsolation);
 	it("Modifier les attributs simples du clone ne touche pas l'original", primitivesIsolation);
 }

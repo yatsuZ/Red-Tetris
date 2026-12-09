@@ -1,5 +1,5 @@
-import type { MethodResult } from '../constants/board.js';
-import { MAX_NAME_LENGTH, PlayerInitError, type PieceMove } from '../constants/player.js';
+import { MethodResult } from '../constants/board.js';
+import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PlayerInitError, type PieceMove } from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
 import type { IPiece, PieceShape } from '../types/IPiece.js';
@@ -20,8 +20,10 @@ export class Player implements IPlayer {
 	board: IBoard;
 
 	readonly seedPiece: number;
-	currentPiece: IPiece | null;
-	heldPiece: IPiece | null;
+	activePiece: IPiece | null;
+	heldShape: PieceShape | null;
+	canHold: boolean;
+	nextShapes: PieceShape[];
 	indexPiece: number;
 
 	// =====================================================
@@ -34,10 +36,12 @@ export class Player implements IPlayer {
 		this.isAlive = data.isAlive;
 		this.seedPiece = data.seedPiece;
 		this.indexPiece = data.indexPiece;
+		this.nextShapes = [...data.nextShapes];
+		this.heldShape = data.heldShape;
+		this.canHold = data.canHold;
 
 		this.board = Board.fromData(data.board);
-		this.currentPiece = data.currentPiece ? Piece.fromData(data.currentPiece) : null;
-		this.heldPiece = data.heldPiece ? Piece.fromData(data.heldPiece) : null;
+		this.activePiece = data.activePiece ? Piece.fromData(data.activePiece) : null;
 	}
 
 	static create(id: number, seedPiece: number, name: string = 'Guest_' + id): Player {
@@ -49,10 +53,14 @@ export class Player implements IPlayer {
 			isAlive: true,
 			board: Board.create().toData(),
 			seedPiece: seedPiece,
-			currentPiece: null,
-			heldPiece: null,
+			activePiece: null,
+			heldShape: null,
+			canHold: true,
+			nextShapes: [],
 			indexPiece: 0,
 		});
+		// Remplit les prochaines pièces à partir de la seed
+		player.nextShapes = Array.from({ length: NEXT_SHAPES_COUNT }, (_, i) => player.pieceAt(i));
 		return player;
 	}
 
@@ -67,8 +75,10 @@ export class Player implements IPlayer {
 			isAlive: this.isAlive,
 			board: this.board.toData(),
 			seedPiece: this.seedPiece,
-			currentPiece: this.currentPiece ? this.currentPiece.toData() : null,
-			heldPiece: this.heldPiece ? this.heldPiece.toData() : null,
+			activePiece: this.activePiece ? this.activePiece.toData() : null,
+			heldShape: this.heldShape,
+			canHold: this.canHold,
+			nextShapes: [...this.nextShapes],
 			indexPiece: this.indexPiece,
 		};
 	}
@@ -80,14 +90,34 @@ export class Player implements IPlayer {
 	// Action jeux
 	// =====================================================
 
-	private pieceAt(index: number): PieceShape
-	{
-		const draw : number = hashU32(this.seedPiece + index) % 7;
+	private pieceAt(index: number): PieceShape {
+		const draw: number = hashU32(this.seedPiece + index) % 7;
 		return PLAYABLE_SHAPES[draw]!;
 	}
 
+	// Crée une nouvelle pièce à partir de la shape, la place au spawn et en fait l'activePiece.
+	// Retourne ERROR si aucune position de spawn, sinon le résultat de canSpawnPiece (FAIL = game over)
+	private spawnActivePiece(shape: PieceShape): MethodResult {
+		const piece = new Piece(shape);
+		const spawnPosition = this.board.getSpawnPosition(piece);
+		if (spawnPosition === null) return MethodResult.ERROR;
+		piece.position = spawnPosition;
+		this.activePiece = piece;
+		return this.board.canSpawnPiece(piece);
+	}
+
 	nextPiece(): MethodResult {
-		throw new Error('Method not implemented.');
+		const shape = this.nextShapes.shift();
+		if (shape === undefined) return MethodResult.ERROR;
+
+		const result = this.spawnActivePiece(shape);
+		if (result === MethodResult.ERROR) return MethodResult.ERROR;
+
+		// Garde toujours NEXT_SHAPES_COUNT pièces à l'avance
+		this.nextShapes.push(this.pieceAt(this.indexPiece + NEXT_SHAPES_COUNT));
+		this.indexPiece++;
+
+		return result;
 	}
 	holdPiece(): MethodResult {
 		throw new Error('Method not implemented.');
