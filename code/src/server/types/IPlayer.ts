@@ -1,5 +1,4 @@
-import type { MethodResult } from '../constants/board.js';
-import type { PieceMove } from '../constants/player.js';
+import type { PieceMove, PlayerResult } from '../constants/player.js';
 import type { BoardData, IBoard } from './IBoard.js';
 import type { IPiece, PieceData, PieceShape } from './IPiece.js';
 
@@ -44,13 +43,13 @@ export interface IPlayer extends PlayerData {
 	// =====================================================
 
 	// Passe à la pièce suivante : nextShapes[0] devient activePiece (à la position de spawn) et une nouvelle shape est ajoutée.
-	// Retourne le résultat de canSpawnPiece (FAIL = la pièce ne peut pas apparaître)
-	nextPiece(): MethodResult;
+	// Retourne GAME_OVER si la pièce ne peut pas apparaître
+	nextPiece(): PlayerResult;
 	// Échange activePiece et heldShape (la nouvelle pièce active repart au spawn). Si heldShape est null : on passe à la pièce suivante.
 	// Interdit si canHold est false
-	holdPiece(): MethodResult;
+	holdPiece(): PlayerResult;
 	// Déplace la pièce
-	movePiece(action: PieceMove): MethodResult;
+	movePiece(action: PieceMove): PlayerResult;
 	// Tourne la pièce
-	rotatePiece(): MethodResult;
+	rotatePiece(): PlayerResult;
 }

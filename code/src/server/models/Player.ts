@@ -1,5 +1,5 @@
 import { MethodResult } from '../constants/board.js';
-import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PlayerInitError, type PieceMove } from '../constants/player.js';
+import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PlayerInitError, PlayerResult, type PieceMove } from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
 import type { IPiece, PieceShape } from '../types/IPiece.js';
@@ -95,21 +95,28 @@ export class Player implements IPlayer {
 		return PLAYABLE_SHAPES[draw]!;
 	}
 
-	private spawnActivePiece(shape: PieceShape): MethodResult {
+	// Crée une nouvelle pièce à partir de la shape, la place au spawn et en fait l'activePiece.
+	// Retourne GAME_OVER si la pièce ne peut pas apparaître, ERROR si aucune position de spawn
+	private spawnActivePiece(shape: PieceShape): PlayerResult {
 		const piece = new Piece(shape);
 		const spawnPosition = this.board.getSpawnPosition(piece);
-		if (spawnPosition === null) return MethodResult.ERROR;
+		if (spawnPosition === null) return PlayerResult.ERROR;
 		piece.position = spawnPosition;
 		this.activePiece = piece;
-		return this.board.canSpawnPiece(piece);
+
+		// Traduit le résultat du board en résultat joueur
+		const result = this.board.canSpawnPiece(piece);
+		if (result === MethodResult.ERROR) return PlayerResult.ERROR;
+		if (result === MethodResult.FAIL) return PlayerResult.GAME_OVER;
+		return PlayerResult.SUCCESS;
 	}
 
-	nextPiece(): MethodResult {
+	nextPiece(): PlayerResult {
 		const shape = this.nextShapes.shift();
-		if (shape === undefined) return MethodResult.ERROR;
+		if (shape === undefined) return PlayerResult.ERROR;
 
 		const result = this.spawnActivePiece(shape);
-		if (result === MethodResult.ERROR) return MethodResult.ERROR;
+		if (result === PlayerResult.ERROR) return PlayerResult.ERROR;
 
 		// Garde toujours NEXT_SHAPES_COUNT pièces à l'avance
 		this.nextShapes.push(this.pieceAt(this.indexPiece + NEXT_SHAPES_COUNT));
@@ -118,8 +125,8 @@ export class Player implements IPlayer {
 		return result;
 	}
 
-	holdPiece(): MethodResult {
-		if (this.canHold === false || this.activePiece === null) return MethodResult.FAIL;
+	holdPiece(): PlayerResult {
+		if (this.canHold === false || this.activePiece === null) return PlayerResult.FAIL;
 
 		const previousHeld = this.heldShape;
 		this.heldShape = this.activePiece.shape;
@@ -129,10 +136,10 @@ export class Player implements IPlayer {
 		return this.nextPiece();
 	}
 
-	movePiece(action: PieceMove): MethodResult {
+	movePiece(action: PieceMove): PlayerResult {
 		throw new Error('Method not implemented.');
 	}
-	rotatePiece(): MethodResult {
+	rotatePiece(): PlayerResult {
 		throw new Error('Method not implemented.');
 	}
 }

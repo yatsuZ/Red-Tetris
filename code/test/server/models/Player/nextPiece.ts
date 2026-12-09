@@ -1,8 +1,7 @@
 import { expect, it } from 'vitest';
 import { Player } from '../../../../src/server/models/Player.js';
 import { Piece } from '../../../../src/server/models/Piece.js';
-import { MethodResult } from '../../../../src/server/constants/board.js';
-import { NEXT_SHAPES_COUNT } from '../../../../src/server/constants/player.js';
+import { NEXT_SHAPES_COUNT, PlayerResult } from '../../../../src/server/constants/player.js';
 
 const SHOW_LOGS = false;
 
@@ -21,7 +20,7 @@ function firstPiece() {
 	}
 
 	// Vérification — la 1ʳᵉ shape devient la pièce en jeu, les autres avancent d'un cran
-	expect(res).toBe(MethodResult.SUCCESS);
+	expect(res).toBe(PlayerResult.SUCCESS);
 	expect(player.activePiece).toBeInstanceOf(Piece);
 	expect(player.activePiece!.shape).toBe(before[0]);
 	expect(player.nextShapes.slice(0, NEXT_SHAPES_COUNT - 1)).toEqual(before.slice(1));
@@ -73,8 +72,8 @@ function spawnBlocked() {
 	// Action
 	const res = player.nextPiece();
 
-	// Vérification — la pièce est quand même en jeu, mais le spawn échoue
-	expect(res).toBe(MethodResult.FAIL);
+	// Vérification — la pièce est quand même en jeu, mais c'est game over
+	expect(res).toBe(PlayerResult.GAME_OVER);
 	expect(player.activePiece).not.toBeNull();
 }
 
@@ -87,7 +86,7 @@ function emptyNextShapes() {
 	const res = player.nextPiece();
 
 	// Vérification
-	expect(res).toBe(MethodResult.ERROR);
+	expect(res).toBe(PlayerResult.ERROR);
 	expect(player.activePiece).toBeNull();
 	expect(player.indexPiece).toBe(0);
 }
@@ -96,6 +95,6 @@ export function testNextPiece(): void {
 	it('La 1ʳᵉ shape devient la pièce en jeu, une nouvelle est ajoutée', firstPiece);
 	it('La pièce est placée à la position de spawn', spawnPosition);
 	it('Même seed → même suite de pièces', sameSequence);
-	it('Spawn bloqué : FAIL', spawnBlocked);
+	it('Spawn bloqué : GAME_OVER', spawnBlocked);
 	it('nextShapes vide : ERROR', emptyNextShapes);
 }
