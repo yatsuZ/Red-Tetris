@@ -17,7 +17,7 @@ export type PlayerData = {
 	readonly seedPiece: number;
 
 	// pièce en jeu (celle qui tombe)
-	activePiece: PieceData | null; 
+	activePiece: PieceData | null;
 	// shape mise de côté (la position/rotation sont remises à zéro au hold)
 	heldShape: PieceShape | null;
 	// un seul hold autorisé par pièce, remis à true quand une nouvelle pièce arrive

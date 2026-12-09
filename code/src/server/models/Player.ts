@@ -95,8 +95,6 @@ export class Player implements IPlayer {
 		return PLAYABLE_SHAPES[draw]!;
 	}
 
-	// Crée une nouvelle pièce à partir de la shape, la place au spawn et en fait l'activePiece.
-	// Retourne ERROR si aucune position de spawn, sinon le résultat de canSpawnPiece (FAIL = game over)
 	private spawnActivePiece(shape: PieceShape): MethodResult {
 		const piece = new Piece(shape);
 		const spawnPosition = this.board.getSpawnPosition(piece);
@@ -127,8 +125,8 @@ export class Player implements IPlayer {
 		this.heldShape = this.activePiece.shape;
 		this.canHold = false;
 
-		if (previousHeld !== null) return (this.spawnActivePiece(previousHeld));
-		return (this.nextPiece());
+		if (previousHeld !== null) return this.spawnActivePiece(previousHeld);
+		return this.nextPiece();
 	}
 
 	movePiece(action: PieceMove): MethodResult {
