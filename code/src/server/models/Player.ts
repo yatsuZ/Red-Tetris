@@ -1,5 +1,11 @@
 import { MethodResult } from '../constants/board.js';
-import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PlayerInitError, PlayerResult, type PieceMove } from '../constants/player.js';
+import {
+	MAX_NAME_LENGTH,
+	NEXT_SHAPES_COUNT,
+	PlayerInitError,
+	PlayerResult,
+	type PieceMove,
+} from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
 import type { IPiece, PieceShape } from '../types/IPiece.js';
@@ -91,7 +97,7 @@ export class Player implements IPlayer {
 	// =====================================================
 
 	private pieceAt(index: number): PieceShape {
-		const draw: number = hashU32(this.seedPiece + index) % 7;
+		const draw: number = hashU32(this.seedPiece + index) % PLAYABLE_SHAPES.length;
 		return PLAYABLE_SHAPES[draw]!;
 	}
 
