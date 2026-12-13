@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { Player } from '../../../../src/server/models/Player.js';
-import { PlayerResult } from '../../../../src/server/constants/player.js';
+import { MethodResult } from '../../../../src/server/constants/board.js';
 
 // Joueur avec une pièce en jeu
 function makePlayer(): Player {
@@ -18,7 +18,7 @@ function noActivePiece() {
 	const res = player.holdPiece();
 
 	// Vérification — refus, rien n'a bougé
-	expect(res).toBe(PlayerResult.FAIL);
+	expect(res).toBe(MethodResult.FAIL);
 	expect(player.toData()).toEqual(before);
 }
 
@@ -32,7 +32,7 @@ function cannotHold() {
 	const res = player.holdPiece();
 
 	// Vérification — refus, rien n'a bougé
-	expect(res).toBe(PlayerResult.FAIL);
+	expect(res).toBe(MethodResult.FAIL);
 	expect(player.toData()).toEqual(before);
 }
 
@@ -46,7 +46,7 @@ function firstHold() {
 	const res = player.holdPiece();
 
 	// Vérification — la shape est mise de côté et la pièce suivante arrive
-	expect(res).toBe(PlayerResult.SUCCESS);
+	expect(res).toBe(MethodResult.SUCCESS);
 	expect(player.heldShape).toBe(activeShape);
 	expect(player.activePiece!.shape).toBe(nextShape);
 	expect(player.indexPiece).toBe(2);
@@ -67,7 +67,7 @@ function swapWithHeld() {
 
 	// Vérification — échange, la pièce repart au spawn en orientation 0, la suite ne bouge pas
 	const piece = player.activePiece!;
-	expect(res).toBe(PlayerResult.SUCCESS);
+	expect(res).toBe(MethodResult.SUCCESS);
 	expect(piece.shape).toBe('Z');
 	expect(piece.orientation).toBe(0);
 	expect(piece.position).toEqual(player.board.getSpawnPosition(piece));
@@ -87,7 +87,7 @@ function holdTwice() {
 	const res = player.holdPiece();
 
 	// Vérification — refusé
-	expect(res).toBe(PlayerResult.FAIL);
+	expect(res).toBe(MethodResult.FAIL);
 	expect(player.toData()).toEqual(before);
 }
 
@@ -103,7 +103,8 @@ function spawnBlocked() {
 	const res = player.holdPiece();
 
 	// Vérification
-	expect(res).toBe(PlayerResult.GAME_OVER);
+	expect(res).toBe(MethodResult.FAIL);
+	expect(player.isAlive).toBe(false);
 }
 
 export function testHoldPiece(): void {
@@ -112,5 +113,5 @@ export function testHoldPiece(): void {
 	it('1ᵉʳ hold : la shape est gardée et la pièce suivante arrive', firstHold);
 	it('Hold avec une shape gardée : échange et retour au spawn', swapWithHeld);
 	it('Deux holds sur la même pièce : le 2ᵉ est refusé', holdTwice);
-	it('Spawn bloqué : GAME_OVER', spawnBlocked);
+	it('Spawn bloqué : FAIL et isAlive à false', spawnBlocked);
 }

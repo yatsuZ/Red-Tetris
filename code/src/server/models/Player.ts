@@ -1,14 +1,8 @@
 import { MethodResult } from '../constants/board.js';
-import {
-	MAX_NAME_LENGTH,
-	NEXT_SHAPES_COUNT,
-	PlayerInitError,
-	PlayerResult,
-	type PieceMove,
-} from '../constants/player.js';
+import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PieceMove, PlayerInitError } from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
-import type { IPiece, PieceShape } from '../types/IPiece.js';
+import type { IPiece, PieceShape, Position } from '../types/IPiece.js';
 import type { IPlayer, PlayerData } from '../types/IPlayer.js';
 import { hashU32 } from '../utils/rng.js';
 import { Board } from './Board.js';
@@ -102,27 +96,26 @@ export class Player implements IPlayer {
 	}
 
 	// Crée une nouvelle pièce à partir de la shape, la place au spawn et en fait l'activePiece.
-	// Retourne GAME_OVER si la pièce ne peut pas apparaître, ERROR si aucune position de spawn
-	private spawnActivePiece(shape: PieceShape): PlayerResult {
+	// Si la pièce ne peut pas apparaître : isAlive passe à false (game over) et retourne FAIL.
+	// Retourne ERROR si aucune position de spawn
+	private spawnActivePiece(shape: PieceShape): MethodResult {
 		const piece = new Piece(shape);
 		const spawnPosition = this.board.getSpawnPosition(piece);
-		if (spawnPosition === null) return PlayerResult.ERROR;
+		if (spawnPosition === null) return MethodResult.ERROR;
 		piece.position = spawnPosition;
 		this.activePiece = piece;
 
-		// Traduit le résultat du board en résultat joueur
 		const result = this.board.canSpawnPiece(piece);
-		if (result === MethodResult.ERROR) return PlayerResult.ERROR;
-		if (result === MethodResult.FAIL) return PlayerResult.GAME_OVER;
-		return PlayerResult.SUCCESS;
+		if (result === MethodResult.FAIL) this.isAlive = false;
+		return result;
 	}
 
-	nextPiece(): PlayerResult {
+	nextPiece(): MethodResult {
 		const shape = this.nextShapes.shift();
-		if (shape === undefined) return PlayerResult.ERROR;
+		if (shape === undefined) return MethodResult.ERROR;
 
 		const result = this.spawnActivePiece(shape);
-		if (result === PlayerResult.ERROR) return PlayerResult.ERROR;
+		if (result === MethodResult.ERROR) return MethodResult.ERROR;
 
 		// Garde toujours NEXT_SHAPES_COUNT pièces à l'avance
 		this.nextShapes.push(this.pieceAt(this.indexPiece + NEXT_SHAPES_COUNT));
@@ -131,8 +124,8 @@ export class Player implements IPlayer {
 		return result;
 	}
 
-	holdPiece(): PlayerResult {
-		if (this.canHold === false || this.activePiece === null) return PlayerResult.FAIL;
+	holdPiece(): MethodResult {
+		if (this.canHold === false || this.activePiece === null) return MethodResult.FAIL;
 
 		const previousHeld = this.heldShape;
 		this.heldShape = this.activePiece.shape;
@@ -142,10 +135,40 @@ export class Player implements IPlayer {
 		return this.nextPiece();
 	}
 
-	movePiece(action: PieceMove): PlayerResult {
-		throw new Error('Method not implemented.');
+	movePiece(action: PieceMove): MethodResult {
+		if (this.activePiece === null) return MethodResult.FAIL;
+
+		// Copie : la vraie position ne change que si le mouvement est valide
+		let newPosition: Position = { ...this.activePiece.position };
+		switch (action) {
+			case PieceMove.LEFT:
+				newPosition.col -= 1;
+				break;
+			case PieceMove.RIGHT:
+				newPosition.col += 1;
+				break;
+			case PieceMove.DOWN:
+				newPosition.row += 1;
+				break;
+			case PieceMove.HARD_DROP: {
+				const drop = this.board.positionHardDrop(this.activePiece, newPosition);
+				// pos est null seulement si le board renvoie FAIL ou ERROR
+				if (drop.pos === null) return drop.result;
+				newPosition = drop.pos;
+				break;
+			}
+			default:
+				return MethodResult.ERROR;
+		}
+
+		const result = this.board.canAddPiece(this.activePiece, newPosition).result;
+		if (result !== MethodResult.SUCCESS) return result;
+
+		this.activePiece.position = newPosition;
+		return MethodResult.SUCCESS;
 	}
-	rotatePiece(): PlayerResult {
+
+	rotatePiece(): MethodResult {
 		throw new Error('Method not implemented.');
 	}
 }
