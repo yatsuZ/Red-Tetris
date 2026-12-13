@@ -7,7 +7,7 @@ import { PLAYABLE_SHAPES } from '../../../../src/server/constants/shapes.js';
 import { allPiecesRotations } from '../../helpers/pieces.js';
 import { showPiece } from '../../helpers/showPiece.js';
 
-const SHOW_LOGS = true;
+const SHOW_LOGS = false;
 
 // Board par défaut : 20×10 → realHeight = 24 (plafond ligne 0, sol ligne 23), realWidth = 12 (murs col 0 et 11).
 // Lignes jouables : 1 à 22, colonnes jouables : 1 à 10.
