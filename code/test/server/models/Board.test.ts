@@ -16,6 +16,7 @@ import { testHighestPointColumn } from './Board/highestPointColumn.js';
 import { testHighestPointsColumns } from './Board/highestPointsColumns.js';
 import { testLineCellFall } from './Board/lineCellFall.js';
 import { testPositionHardDrop } from './Board/positionHardDrop.js';
+import { testPositionRotate } from './Board/positionRotate.js';
 import { testGetRandomColumn } from './Board/getRandomColumn.js';
 import { testGetRandomLine } from './Board/getRandomLine.js';
 
@@ -37,6 +38,7 @@ describe('Board', () => {
 	describe('highestPointsColumns', testHighestPointsColumns);
 	describe('lineCellFall', testLineCellFall);
 	describe('positionHardDrop', testPositionHardDrop);
+	describe('positionRotate', testPositionRotate);
 	describe('getRandomColumn', testGetRandomColumn);
 	describe('getRandomLine', testGetRandomLine);
 });
