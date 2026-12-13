@@ -1,4 +1,3 @@
-import { error } from 'node:console';
 import { MethodResult } from '../constants/board.js';
 import {
 	DirectionOfRotation,
@@ -186,6 +185,6 @@ export class Player implements IPlayer {
 	}
 
 	lockPiece(): {res: MethodResult, nDelLine: number}{
-		throw error("Pas encore implementer");
+		throw new Error("pas encore implemente")
 	}
 }
