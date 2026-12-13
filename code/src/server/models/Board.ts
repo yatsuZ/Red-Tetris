@@ -175,6 +175,38 @@ export class Board implements IBoard {
 		return { pos: { row: landing.row - 1, col: landing.col }, result: MethodResult.SUCCESS };
 	}
 
+	positionRotate(piece: IPiece, newOrientation: IPiece['orientation']): { pos: Position | null; result: MethodResult }
+	{
+		const rotated = piece.clone();
+		rotated.orientation = newOrientation;
+
+		if (this.canAddPiece(piece, piece.position).result === MethodResult.ERROR) return { pos: null, result: MethodResult.ERROR };
+
+		// Rotation autour du centre : on décale de la moitié de ce que la pièce gagne/perd.
+		// Math.trunc (arrondi vers 0) et pas Math.floor : sinon le I dérive d'une case à chaque aller-retour
+		const diffWidth = piece.getWidth() - rotated.getWidth();
+		const diffHeight = piece.getHeight() - rotated.getHeight();
+		const row = piece.position.row + Math.trunc(diffHeight / 2);
+		const col = piece.position.col + Math.trunc(diffWidth / 2);
+
+		// Wall kick : centrée, la pièce peut dépasser de tous les côtés (murs, sol, plafond).
+		// Positions à essayer : centrée, puis 1 à gauche, 1 à droite, 1 en haut, 1 en bas, 2 à gauche...
+		const maxShift = Math.max(Math.abs(diffWidth), Math.abs(diffHeight), 1);
+		const candidates: Position[] = [{ row, col }];
+		for (let shift = 1; shift <= maxShift; shift++) {
+			candidates.push({ row, col: col - shift });
+			candidates.push({ row, col: col + shift });
+			candidates.push({ row: row - shift, col });
+			candidates.push({ row: row + shift, col });
+		}
+
+		for (const pos of candidates) {
+			if (this.canAddPiece(rotated, pos).result === MethodResult.SUCCESS)
+				return { pos, result: MethodResult.SUCCESS };
+		}
+		return { pos: null, result: MethodResult.FAIL };
+	}
+
 	// =====================================================
 	// Lignes
 	// =====================================================

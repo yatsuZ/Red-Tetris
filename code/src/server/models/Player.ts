@@ -1,5 +1,11 @@
 import { MethodResult } from '../constants/board.js';
-import { DirectionOfRotation, MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PieceMove, PlayerInitError } from '../constants/player.js';
+import {
+	DirectionOfRotation,
+	MAX_NAME_LENGTH,
+	NEXT_SHAPES_COUNT,
+	PieceMove,
+	PlayerInitError,
+} from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
 import type { IPiece, PieceShape, Position } from '../types/IPiece.js';
@@ -138,7 +144,6 @@ export class Player implements IPlayer {
 	movePiece(action: PieceMove): MethodResult {
 		if (this.activePiece === null) return MethodResult.FAIL;
 
-
 		let newPosition: Position = { ...this.activePiece.position };
 		switch (action) {
 			case PieceMove.LEFT:
@@ -168,18 +173,14 @@ export class Player implements IPlayer {
 	}
 
 	rotatePiece(direction: DirectionOfRotation): MethodResult {
-		if (this.activePiece === null || this.board.canAddPiece(this.activePiece, this.activePiece.position).result !== MethodResult.SUCCESS) return MethodResult.FAIL;
+		if (this.activePiece === null) return MethodResult.FAIL;
 
-		const oldOrientation = this.activePiece.orientation;
-		const newOrientation = ((oldOrientation + 4 + direction) % 4) as typeof oldOrientation;
+		const newOrientation = ((this.activePiece.orientation + 4 + direction) % 4) as IPiece['orientation'];
+		const rotation = this.board.positionRotate(this.activePiece, newOrientation);
+		if (rotation.pos === null) return rotation.result;
+
 		this.activePiece.orientation = newOrientation;
-
-		const result = this.board.canAddPiece(this.activePiece, this.activePiece.position).result;
-		if (result !== MethodResult.SUCCESS) {
-			this.activePiece.orientation = oldOrientation;
-			return result;
-		}
-
+		this.activePiece.position = rotation.pos;
 		return MethodResult.SUCCESS;
 	}
 }

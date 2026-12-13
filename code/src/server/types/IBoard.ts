@@ -44,6 +44,10 @@ export interface IBoard extends BoardData {
 	// Renvoie la position où la pièce atterrit si on la lâche depuis pos (sans l'ajouter à la grille).
 	// Si pos est invalide : pos = null et result = celui de canAddPiece (FAIL collision, ERROR hors tableau)
 	positionHardDrop(piece: IPiece, pos: Position): { pos: Position | null; result: MethodResult };
+	// Renvoie la position où la pièce peut tenir avec la nouvelle orientation (sans modifier la pièce).
+	// Essaie d'abord sans décalage, puis décale à gauche / vers le haut (wall kick) d'autant que la pièce grandit.
+	// Aucune position : pos = null et result = FAIL (ERROR si la position de départ est hors du tableau)
+	positionRotate(piece: IPiece, newOrientation: IPiece['orientation']): { pos: Position | null; result: MethodResult };
 
 	// =====================================================
 	// Lignes
