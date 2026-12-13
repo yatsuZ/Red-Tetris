@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Player } from '../../../../src/server/models/Player.js';
 import { MethodResult } from '../../../../src/server/constants/board.js';
 
@@ -107,6 +107,20 @@ function spawnBlocked() {
 	expect(player.isAlive).toBe(false);
 }
 
+function noSpawnPosition() {
+	// Préparation — une shape gardée, et le board ne trouve pas de position de spawn (forcé)
+	const player = makePlayer();
+	player.heldShape = 'O';
+	vi.spyOn(player.board, 'getSpawnPosition').mockReturnValue(null);
+
+	// Action
+	const res = player.holdPiece();
+
+	// Vérification
+	expect(res).toBe(MethodResult.ERROR);
+	expect(player.isAlive).toBe(true);
+}
+
 export function testHoldPiece(): void {
 	it('Pas de pièce active : FAIL', noActivePiece);
 	it('canHold à false : FAIL', cannotHold);
@@ -114,4 +128,5 @@ export function testHoldPiece(): void {
 	it('Hold avec une shape gardée : échange et retour au spawn', swapWithHeld);
 	it('Deux holds sur la même pièce : le 2ᵉ est refusé', holdTwice);
 	it('Spawn bloqué : FAIL et isAlive à false', spawnBlocked);
+	it('Pas de position de spawn : ERROR', noSpawnPosition);
 }

@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Player } from '../../../../src/server/models/Player.js';
 import { Piece } from '../../../../src/server/models/Piece.js';
 import { NEXT_SHAPES_COUNT } from '../../../../src/server/constants/player.js';
@@ -93,10 +93,26 @@ function emptyNextShapes() {
 	expect(player.indexPiece).toBe(0);
 }
 
+function noSpawnPosition() {
+	// Préparation — le board ne trouve pas de position de spawn (impossible avec les vraies formes : on le force)
+	const player = Player.create(1, 42);
+	vi.spyOn(player.board, 'getSpawnPosition').mockReturnValue(null);
+
+	// Action
+	const res = player.nextPiece();
+
+	// Vérification — ERROR, pas de pièce en jeu, l'index n'avance pas
+	expect(res).toBe(MethodResult.ERROR);
+	expect(player.activePiece).toBeNull();
+	expect(player.indexPiece).toBe(0);
+	expect(player.isAlive).toBe(true);
+}
+
 export function testNextPiece(): void {
 	it('La 1ʳᵉ shape devient la pièce en jeu, une nouvelle est ajoutée', firstPiece);
 	it('La pièce est placée à la position de spawn', spawnPosition);
 	it('Même seed → même suite de pièces', sameSequence);
 	it('Spawn bloqué : FAIL et isAlive à false', spawnBlocked);
 	it('nextShapes vide : ERROR', emptyNextShapes);
+	it('Pas de position de spawn : ERROR', noSpawnPosition);
 }
