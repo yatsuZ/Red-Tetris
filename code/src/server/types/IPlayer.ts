@@ -53,4 +53,6 @@ export interface IPlayer extends PlayerData {
 	movePiece(action: PieceMove): MethodResult;
 	// Tourne la pièce
 	rotatePiece(direction: DirectionOfRotation): MethodResult;
+	// Place une piece et suprime une ligne si elle est remplie et remet canHold à true
+	lockPiece(): MethodResult;
 }

@@ -1,3 +1,4 @@
+import { error } from 'node:console';
 import { MethodResult } from '../constants/board.js';
 import {
 	DirectionOfRotation,
@@ -182,5 +183,9 @@ export class Player implements IPlayer {
 		this.activePiece.orientation = newOrientation;
 		this.activePiece.position = rotation.pos;
 		return MethodResult.SUCCESS;
+	}
+
+	lockPiece(): MethodResult{
+		throw error("Pas encore implementer");
 	}
 }
