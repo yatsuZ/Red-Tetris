@@ -1,5 +1,5 @@
 import { MethodResult } from '../constants/board.js';
-import { MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PieceMove, PlayerInitError } from '../constants/player.js';
+import { DirectionOfRotation, MAX_NAME_LENGTH, NEXT_SHAPES_COUNT, PieceMove, PlayerInitError } from '../constants/player.js';
 import { PLAYABLE_SHAPES } from '../constants/shapes.js';
 import type { IBoard } from '../types/IBoard.js';
 import type { IPiece, PieceShape, Position } from '../types/IPiece.js';
@@ -138,7 +138,7 @@ export class Player implements IPlayer {
 	movePiece(action: PieceMove): MethodResult {
 		if (this.activePiece === null) return MethodResult.FAIL;
 
-		// Copie : la vraie position ne change que si le mouvement est valide
+
 		let newPosition: Position = { ...this.activePiece.position };
 		switch (action) {
 			case PieceMove.LEFT:
@@ -152,7 +152,6 @@ export class Player implements IPlayer {
 				break;
 			case PieceMove.HARD_DROP: {
 				const drop = this.board.positionHardDrop(this.activePiece, newPosition);
-				// pos est null seulement si le board renvoie FAIL ou ERROR
 				if (drop.pos === null) return drop.result;
 				newPosition = drop.pos;
 				break;
@@ -168,7 +167,19 @@ export class Player implements IPlayer {
 		return MethodResult.SUCCESS;
 	}
 
-	rotatePiece(): MethodResult {
-		throw new Error('Method not implemented.');
+	rotatePiece(direction: DirectionOfRotation): MethodResult {
+		if (this.activePiece === null || this.board.canAddPiece(this.activePiece, this.activePiece.position).result !== MethodResult.SUCCESS) return MethodResult.FAIL;
+
+		const oldOrientation = this.activePiece.orientation;
+		const newOrientation = ((oldOrientation + 4 + direction) % 4) as typeof oldOrientation;
+		this.activePiece.orientation = newOrientation;
+
+		const result = this.board.canAddPiece(this.activePiece, this.activePiece.position).result;
+		if (result !== MethodResult.SUCCESS) {
+			this.activePiece.orientation = oldOrientation;
+			return result;
+		}
+
+		return MethodResult.SUCCESS;
 	}
 }

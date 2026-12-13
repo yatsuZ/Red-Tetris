@@ -1,5 +1,5 @@
 import type { MethodResult } from '../constants/board.js';
-import type { PieceMove } from '../constants/player.js';
+import type { DirectionOfRotation, PieceMove } from '../constants/player.js';
 import type { BoardData, IBoard } from './IBoard.js';
 import type { IPiece, PieceData, PieceShape } from './IPiece.js';
 
@@ -52,5 +52,5 @@ export interface IPlayer extends PlayerData {
 	// Déplace la pièce
 	movePiece(action: PieceMove): MethodResult;
 	// Tourne la pièce
-	rotatePiece(): MethodResult;
+	rotatePiece(direction: DirectionOfRotation): MethodResult;
 }
