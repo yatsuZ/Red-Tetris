@@ -185,7 +185,7 @@ export class Player implements IPlayer {
 		return MethodResult.SUCCESS;
 	}
 
-	lockPiece(): MethodResult{
+	lockPiece(): {res: MethodResult, nDelLine: number}{
 		throw error("Pas encore implementer");
 	}
 }

@@ -54,5 +54,5 @@ export interface IPlayer extends PlayerData {
 	// Tourne la pièce
 	rotatePiece(direction: DirectionOfRotation): MethodResult;
 	// Place une piece et suprime une ligne si elle est remplie et remet canHold à true
-	lockPiece(): MethodResult;
+	lockPiece(): {res: MethodResult, nDelLine: number};
 }
