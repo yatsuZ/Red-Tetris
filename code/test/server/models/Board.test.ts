@@ -12,6 +12,8 @@ import { testStateLine } from './Board/stateLine.js';
 import { testStateLines } from './Board/stateLines.js';
 import { testCreatePartialLine } from './Board/createPartialLine.js';
 import { testLineCellRise } from './Board/lineCellRise.js';
+import { testCreatePenaltyLine } from './Board/createPenaltyLine.js';
+import { testAddPenalty } from './Board/addPenalty.js';
 import { testHighestPointColumn } from './Board/highestPointColumn.js';
 import { testHighestPointsColumns } from './Board/highestPointsColumns.js';
 import { testLineCellFall } from './Board/lineCellFall.js';
@@ -34,6 +36,8 @@ describe('Board', () => {
 	describe('stateLines', testStateLines);
 	describe('createPartialLine', testCreatePartialLine);
 	describe('lineCellRise', testLineCellRise);
+	describe('createPenaltyLine', testCreatePenaltyLine);
+	describe('addPenalty', testAddPenalty);
 	describe('highestPointColumn', testHighestPointColumn);
 	describe('highestPointsColumns', testHighestPointsColumns);
 	describe('lineCellFall', testLineCellFall);
