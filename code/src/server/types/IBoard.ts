@@ -63,8 +63,12 @@ export interface IBoard extends BoardData {
 	stateLines(indexLines: number[]): { indexLine: number; state: LineState }[];
 	// Crée une ligne avec une cellule vide
 	createPartialLine(indexLine: number, indexEmptyColumn?: number): MethodResult;
+	// Remplit entièrement une ligne vide avec des cellules PENALTY. FAIL si la ligne n'est pas vide, ERROR si hors du tableau
+	createPenaltyLine(indexLine: number): MethodResult;
 	// Fait monter une nouvelle ligne depuis le bas, avec une colonne vide aléatoire
 	lineCellRise(): MethodResult;
+	// Fait monter une ligne de pénalité indestructible depuis le bas. FAIL si le board déborde (game over)
+	addPenalty(): MethodResult;
 	// Fait descendre toutes les lignes non vides s'il y a des lignes vides en dessous
 	lineCellFall(): MethodResult;
 	// Donne l'index d'une ligne aléatoire

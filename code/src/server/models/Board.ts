@@ -138,6 +138,11 @@ export class Board implements IBoard {
 					result = MethodResult.FAIL;
 					return CollisionState.PIECE_COLLISION;
 				}
+				// Une ligne de pénalité agit comme un sol surélevé
+				if (boardCell === CellType.PENALTY) {
+					result = MethodResult.FAIL;
+					return CollisionState.GROUND_COLLISION;
+				}
 				return CollisionState.NO_COLLISION;
 			}),
 		);
@@ -272,7 +277,32 @@ export class Board implements IBoard {
 		return MethodResult.SUCCESS;
 	}
 
+	createPenaltyLine(indexLine: number): MethodResult {
+		if (indexLine < 1 || indexLine >= this.realHeight - 1) return MethodResult.ERROR;
+		if (this.stateLine(indexLine) !== LineState.EMPTY) return MethodResult.FAIL;
+
+		const row = this.grid[indexLine] as CellType[];
+		for (let i = 1; i < this.realWidth - 1; i++) row[i] = CellType.PENALTY;
+		return MethodResult.SUCCESS;
+	}
+
 	lineCellRise(): MethodResult {
+		const shift = this.shiftLinesUp();
+		if (shift !== MethodResult.SUCCESS) return shift;
+		// Fait apparaître une nouvelle ligne avec une colonne vide
+		return this.createPartialLine(this.realHeight - 2);
+	}
+
+	addPenalty(): MethodResult {
+		const shift = this.shiftLinesUp();
+		if (shift !== MethodResult.SUCCESS) return shift;
+		// Fait apparaître une ligne de pénalité pleine en bas
+		return this.createPenaltyLine(this.realHeight - 2);
+	}
+
+	// Fait monter toutes les lignes non vides d'un cran pour libérer la ligne du bas.
+	// Retourne FAIL si la première ligne jouable est occupée (game over)
+	private shiftLinesUp(): MethodResult {
 		for (let i = 1; i < this.realHeight - 1; i++) {
 			const row = this.grid[i];
 			const stateRow = this.stateLine(i);
@@ -289,8 +319,7 @@ export class Board implements IBoard {
 				}
 			}
 		}
-		// Fait apparaître une nouvelle ligne avec une colonne vide
-		return this.createPartialLine(this.realHeight - 2);
+		return MethodResult.SUCCESS;
 	}
 
 	lineCellFall(): MethodResult {
@@ -330,7 +359,8 @@ export class Board implements IBoard {
 
 		for (let index = 0; index < this.realHeight - 1; index++) {
 			if (this.grid[index] === undefined) return -1;
-			else if ((this.grid[index] as CellType[])[indexColumn] === CellType.PIECE) return index;
+			const cell = (this.grid[index] as CellType[])[indexColumn];
+			if (cell === CellType.PIECE || cell === CellType.PENALTY) return index;
 		}
 		return this.realHeight - 1;
 	}
