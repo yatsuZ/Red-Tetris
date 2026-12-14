@@ -287,10 +287,15 @@ export class Board implements IBoard {
 	}
 
 	lineCellRise(): MethodResult {
-		const shift = this.shiftLinesUp();
+		// Les pénalités restent toujours au fond : la ligne apparaît juste au-dessus de la plus haute
+		let targetLine = this.realHeight - 2;
+		while (targetLine >= 1 && this.grid[targetLine]![1] === CellType.PENALTY) targetLine--;
+		if (targetLine < 1) return MethodResult.FAIL;
+
+		const shift = this.shiftLinesUp(targetLine);
 		if (shift !== MethodResult.SUCCESS) return shift;
 		// Fait apparaître une nouvelle ligne avec une colonne vide
-		return this.createPartialLine(this.realHeight - 2);
+		return this.createPartialLine(targetLine);
 	}
 
 	addPenalty(): MethodResult {
@@ -300,10 +305,10 @@ export class Board implements IBoard {
 		return this.createPenaltyLine(this.realHeight - 2);
 	}
 
-	// Fait monter toutes les lignes non vides d'un cran pour libérer la ligne du bas.
-	// Retourne FAIL si la première ligne jouable est occupée (game over)
-	private shiftLinesUp(): MethodResult {
-		for (let i = 1; i < this.realHeight - 1; i++) {
+	// Fait monter d'un cran les lignes non vides de 1 à lastLine pour libérer lastLine (par défaut la ligne du bas).
+	// Les lignes sous lastLine ne bougent pas. Retourne FAIL si la première ligne jouable est occupée (game over)
+	private shiftLinesUp(lastLine: number = this.realHeight - 2): MethodResult {
+		for (let i = 1; i <= lastLine; i++) {
 			const row = this.grid[i];
 			const stateRow = this.stateLine(i);
 			const stateRowAbove = this.stateLine(i - 1);
