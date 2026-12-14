@@ -1,4 +1,4 @@
-import { MethodResult } from '../constants/board.js';
+import { CellType, LineState, MethodResult } from '../constants/board.js';
 import {
 	DirectionOfRotation,
 	MAX_NAME_LENGTH,
@@ -184,7 +184,33 @@ export class Player implements IPlayer {
 		return MethodResult.SUCCESS;
 	}
 
-	lockPiece(): {res: MethodResult, nDelLine: number}{
-		throw new Error("pas encore implemente")
+	lockPiece(): { res: MethodResult; nDelLine: number } {
+		if (this.activePiece === null) return { res: MethodResult.FAIL, nDelLine: 0 };
+
+		const piece = this.activePiece;
+		const pos = piece.position;
+
+		// La position actuelle doit être valide (sinon état incohérent)
+		if (this.board.canAddPiece(piece, pos).result !== MethodResult.SUCCESS)
+			return { res: MethodResult.ERROR, nDelLine: 0 };
+		// La pièce ne doit plus pouvoir descendre
+		if (this.board.canAddPiece(piece, { row: pos.row + 1, col: pos.col }).result === MethodResult.SUCCESS)
+			return { res: MethodResult.FAIL, nDelLine: 0 };
+
+		this.board.addPiece(piece, pos);
+
+		// Seules les lignes occupées par la pièce peuvent devenir pleines
+		const linesToCheck = Array.from({ length: piece.getHeight() }, (_, i) => pos.row + i);
+		const fullLines = this.board
+			.stateLines(linesToCheck)
+			.filter(({ indexLine, state }) => state === LineState.FULL && this.board.grid[indexLine]![1] === CellType.PIECE)
+			.map(({ indexLine }) => indexLine);
+
+		this.board.clearLines(fullLines);
+		// Chaque passage de lineCellFall fait descendre d'un cran : un passage par ligne supprimée
+		for (let i = 0; i < fullLines.length; i++) this.board.lineCellFall();
+
+		this.canHold = true;
+		return { res: this.nextPiece(), nDelLine: fullLines.length };
 	}
 }
