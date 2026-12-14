@@ -24,6 +24,7 @@ export enum CellType {
 	PIECE = 1,
 	WALL = 2,
 	SPAWN = 3,
+	PENALTY = 4,
 }
 
 export enum CollisionState {
@@ -48,13 +49,16 @@ export const CELL_SYMBOLS: Record<CellType, string> = {
 	[CellType.PIECE]: 'O',
 	[CellType.WALL]: '|',
 	[CellType.SPAWN]: 'X',
+	[CellType.PENALTY]: '#',
 };
 export const CELL_EMOJI: Record<CellType, string> = {
 	[CellType.EMPTY]: '⬜',
 	[CellType.PIECE]: '⬛',
 	[CellType.WALL]: '🧱',
 	[CellType.SPAWN]: '❌',
+	[CellType.PENALTY]: '🟫',
 };
+
 // Grille par défaut : 10 colonnes jouables, murs (2) sur les bords, le plafond et le sol
 export const EXAMPLE_BOARD_MATRIX: Matrix = [
 	[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], //  -3
