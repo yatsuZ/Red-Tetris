@@ -14,3 +14,10 @@ export enum GameInitError {
 	DEFAULT = 'Invalid input for Game.create. ',
 	ROOM_NAME_EMPTY = 'Cause: room name is empty.',
 }
+
+// État incohérent pendant une manche : c'est un bug du serveur, pas une action refusée
+export enum GameStateError {
+	DEFAULT = 'Inconsistent game state. ',
+	MOVE_DOWN = 'Cause: active piece is out of the board.',
+	LOCK = 'Cause: active piece cannot be locked.',
+}

@@ -68,7 +68,8 @@ export interface IGame extends GameData {
 	// Démarre ou relance une manche : nouvelle seed, joueurs recréés avec un terrain vide, mode SOLO ou MULTIPLAYER.
 	// FAIL si le demandeur n'est pas l'host ou si une manche est déjà en cours
 	start(playerId: number): MethodResult;
-	// Un pas de gravité pour chaque joueur vivant : la pièce descend d'une ligne, ou se verrouille si elle est posée
+	// Un pas de gravité pour chaque joueur vivant : la pièce descend d'une ligne, ou se verrouille si elle est posée.
+	// Lance une erreur si l'état d'un joueur est incohérent (bug) : à attraper par GameManager
 	tick(): void;
 	// Donne le dernier joueur vivant d'une manche terminée, null sinon (toujours null en mode SOLO)
 	getWinner(): IPlayer | null;

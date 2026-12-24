@@ -1,12 +1,13 @@
 import { MethodResult } from '../constants/board.js';
-import { GameInitError, GameMode, GameStatus } from '../constants/game.js';
-import type { GameData, OpponentView } from '../types/IGame.js';
+import { GameInitError, GameMode, GameStateError, GameStatus } from '../constants/game.js';
+import { PieceMove } from '../constants/player.js';
+import type { DirectionOfRotation } from '../constants/player.js';
+import type { GameData, IGame, OpponentView } from '../types/IGame.js';
 import type { IPlayer } from '../types/IPlayer.js';
 import { generateSeed } from '../utils/rng.js';
 import { Player } from './Player.js';
 
-// TODO : ajouter « implements IGame » quand toutes les méthodes seront écrites
-export class Game {
+export class Game implements IGame {
 	// =====================================================
 	// Attributs
 	// =====================================================
@@ -131,6 +132,21 @@ export class Game {
 		return MethodResult.SUCCESS;
 	}
 
+	tick(): void {
+		if (this.status !== GameStatus.PLAYING) return;
+
+		for (const player of this.players) {
+			// Vérifié à chaque tour : les pénalités d'un joueur précédent ont pu tuer celui-ci
+			if (!player.isAlive) continue;
+
+			const result = player.movePiece(PieceMove.DOWN);
+			if (result === MethodResult.ERROR) throw new Error(GameStateError.DEFAULT + GameStateError.MOVE_DOWN);
+			if (result === MethodResult.FAIL) this.lockPlayerPiece(player);
+		}
+		// Seulement après tous les joueurs : si les derniers meurent au même tick, personne ne gagne
+		this.finishIfOver();
+	}
+
 	getWinner(): IPlayer | null {
 		if (this.status !== GameStatus.FINISHED || this.mode !== GameMode.MULTIPLAYER) return null;
 		return this.players.find((player) => player.isAlive) ?? null;
@@ -147,5 +163,56 @@ export class Game {
 		const nAlive = this.players.filter((player) => player.isAlive).length;
 		const nAliveAtEnd = this.mode === GameMode.SOLO ? 0 : 1;
 		if (nAlive <= nAliveAtEnd) this.status = GameStatus.FINISHED;
+	}
+
+	// Verrouille la pièce du joueur, puis envoie (lignes supprimées - 1) pénalités à chaque adversaire vivant
+	private lockPlayerPiece(player: IPlayer): void {
+		const { res, nDelLine } = player.lockPiece();
+		// Un échec est normal si le joueur vient de mourir (spawn bouché). Sinon la pièce resterait bloquée pour toujours
+		if (res !== MethodResult.SUCCESS && player.isAlive)
+			throw new Error(GameStateError.DEFAULT + GameStateError.LOCK);
+
+		const nPenalties = nDelLine - 1;
+		if (nPenalties <= 0) return;
+
+		for (const opponent of this.players) {
+			if (opponent !== player && opponent.isAlive) opponent.receivePenalties(nPenalties);
+		}
+	}
+
+	// =====================================================
+	// Actions d'un joueur
+	// =====================================================
+
+	movePiece(playerId: number, action: PieceMove): MethodResult {
+		const player = this.findActivePlayer(playerId);
+		if (player === null) return MethodResult.FAIL;
+
+		const result = player.movePiece(action);
+		if (action === PieceMove.HARD_DROP && result === MethodResult.SUCCESS) {
+			this.lockPlayerPiece(player);
+			this.finishIfOver();
+		}
+		return result;
+	}
+
+	rotatePiece(playerId: number, direction: DirectionOfRotation): MethodResult {
+		return this.findActivePlayer(playerId)?.rotatePiece(direction) ?? MethodResult.FAIL;
+	}
+
+	holdPiece(playerId: number): MethodResult {
+		const player = this.findActivePlayer(playerId);
+		if (player === null) return MethodResult.FAIL;
+
+		const result = player.holdPiece();
+		// Hold refusé : rien n'a changé. Hold accepté : la nouvelle pièce peut ne pas avoir la place d'apparaître (mort)
+		if (!player.isAlive) this.finishIfOver();
+		return result;
+	}
+
+	// Donne le joueur s'il peut agir : manche en cours, présent dans la room et vivant. Sinon null
+	private findActivePlayer(playerId: number): IPlayer | null {
+		if (this.status !== GameStatus.PLAYING) return null;
+		return this.players.find((player) => player.id === playerId && player.isAlive) ?? null;
 	}
 }
