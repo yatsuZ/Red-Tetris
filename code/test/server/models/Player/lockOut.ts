@@ -5,7 +5,7 @@ import { CellType, MethodResult } from '../../../../src/server/constants/board.j
 import { fillColumn } from '../../helpers/game.js';
 import { showPiece } from '../../helpers/showPiece.js';
 
-const SHOW_LOGS = true;
+const SHOW_LOGS = false;
 
 // Joueur avec un O en haut à gauche, posé sur une colonne : le spawn (au milieu) reste libre
 function makePlayer(row: number): Player {
