@@ -9,3 +9,8 @@ export enum GameMode {
 	SOLO = 'SOLO', // un seul joueur : la manche finit quand il meurt, pas de gagnant
 	MULTIPLAYER = 'MULTIPLAYER', // la manche finit quand il ne reste qu'un joueur vivant, il gagne
 }
+
+export enum GameInitError {
+	DEFAULT = 'Invalid input for Game.create. ',
+	ROOM_NAME_EMPTY = 'Cause: room name is empty.',
+}
