@@ -82,8 +82,9 @@ export interface IBoard extends BoardData {
 	highestPointColumn(indexColumn: number): number;
 	// Retourne l'indice de la cellule la plus haute pour plusieurs colonne
 	highestPointsColumns(indexColumns: number[]): { indexColumn: number; highestPoint: number }[];
-	// Donne l'index d'une colonnes aléatoire
+	// Donne l'index d'une colonne aléatoire
 	getRandomColumn(piece?: IPiece): number;
-	// retourne la Hauteur de chaque colonne si un element du tableau est egal a -1 c'est qu'il y a un probélme
+	// Donne le spectre du terrain : la hauteur de chaque colonne jouable depuis le sol (0 = colonne vide, trous ignorés).
+	// Une valeur à -1 signale une erreur (grille incomplète)
 	getSpectrum(): number[];
 }

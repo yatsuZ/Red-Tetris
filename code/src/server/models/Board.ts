@@ -382,10 +382,13 @@ export class Board implements IBoard {
 		return getRandomInt(1, this.realWidth - piece.getWidth() - 1);
 	}
 
-	getSpectrum(): number[]{
+	getSpectrum(): number[] {
 		const groundRow = this.realHeight - 1;
 		const columns = Array.from({ length: this.width }, (_, i) => i + 1);
-		const highestPoints = this.highestPointsColumns(columns).map(({highestPoint}) => highestPoint === -1 ? -1 : groundRow - highestPoint);
-		return highestPoints;
+
+		// Convertit chaque index de ligne en hauteur depuis le sol (-1 = erreur, conservé tel quel)
+		return this.highestPointsColumns(columns).map(({ highestPoint }) =>
+			highestPoint === -1 ? -1 : groundRow - highestPoint,
+		);
 	}
 }
