@@ -71,6 +71,8 @@ export interface IBoard extends BoardData {
 	addPenalty(): MethodResult;
 	// Fait descendre toutes les lignes non vides s'il y a des lignes vides en dessous
 	lineCellFall(): MethodResult;
+	// Indique si la ligne fait partie de la zone cachée : jouable, mais au-dessus du terrain visible (là où les pièces apparaissent)
+	isHiddenLine(indexLine: number): boolean;
 	// Donne l'index d'une ligne aléatoire
 	getRandomLine(piece?: IPiece): number;
 

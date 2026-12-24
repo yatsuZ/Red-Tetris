@@ -53,6 +53,11 @@ export interface IPlayer extends PlayerData {
 	movePiece(action: PieceMove): MethodResult;
 	// Tourne la pièce
 	rotatePiece(direction: DirectionOfRotation): MethodResult;
-	// Place une piece et suprime une ligne si elle est remplie et remet canHold à true
+	// Pose la pièce, supprime les lignes remplies, remet canHold à true et passe à la pièce suivante.
+	// Game over (isAlive à false, retourne FAIL) si la pièce suivante ne peut pas apparaître (block out),
+	// ou si la pièce est posée entièrement dans la zone cachée sans supprimer de ligne (lock out)
 	lockPiece(): {res: MethodResult, nDelLine: number};
+	// Ajoute des lignes de pénalité au fond du terrain, la pièce active monte avec lui si besoin.
+	// Si le terrain ou la pièce n'a plus la place de monter : isAlive passe à false (game over) et retourne FAIL
+	receivePenalties(nPenalties: number): MethodResult;
 }

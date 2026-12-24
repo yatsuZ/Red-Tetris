@@ -350,6 +350,12 @@ export class Board implements IBoard {
 		return MethodResult.SUCCESS;
 	}
 
+	isHiddenLine(indexLine: number): boolean {
+		// Les lignes jouables vont de 1 à realHeight - 2, seules les height dernières sont visibles
+		const firstVisibleLine = this.realHeight - 1 - this.height;
+		return indexLine >= 1 && indexLine < firstVisibleLine;
+	}
+
 	getRandomLine(piece?: IPiece): number {
 		if (piece === undefined) return getRandomInt(1, this.realHeight - 2);
 		return getRandomInt(1, this.realHeight - piece.getHeight() - 1);

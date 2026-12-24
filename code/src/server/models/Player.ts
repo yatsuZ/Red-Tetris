@@ -210,7 +210,39 @@ export class Player implements IPlayer {
 		// Chaque passage de lineCellFall fait descendre d'un cran : un passage par ligne supprimée
 		for (let i = 0; i < fullLines.length; i++) this.board.lineCellFall();
 
+		// Lock out : pièce posée entièrement dans la zone cachée, sans supprimer de ligne = game over
+		const bottomLine = pos.row + piece.getHeight() - 1;
+		if (fullLines.length === 0 && this.board.isHiddenLine(bottomLine)) {
+			this.activePiece = null;
+			this.isAlive = false;
+			return { res: MethodResult.FAIL, nDelLine: 0 };
+		}
+
 		this.canHold = true;
 		return { res: this.nextPiece(), nDelLine: fullLines.length };
+	}
+
+	receivePenalties(nPenalties: number): MethodResult {
+		for (let i = 0; i < nPenalties; i++) {
+			if (this.board.addPenalty() !== MethodResult.SUCCESS || !this.liftPieceIfBlocked()) {
+				this.isAlive = false;
+				return MethodResult.FAIL;
+			}
+		}
+		return MethodResult.SUCCESS;
+	}
+
+	// Le terrain vient de monter d'une ligne : s'il chevauche la pièce active, elle monte d'une ligne aussi.
+	// Retourne false si elle n'a pas la place
+	private liftPieceIfBlocked(): boolean {
+		if (this.activePiece === null) return true;
+
+		const { row, col } = this.activePiece.position;
+		if (this.board.canAddPiece(this.activePiece, { row, col }).result === MethodResult.SUCCESS) return true;
+
+		const lifted: Position = { row: row - 1, col };
+		if (this.board.canAddPiece(this.activePiece, lifted).result !== MethodResult.SUCCESS) return false;
+		this.activePiece.position = lifted;
+		return true;
 	}
 }
