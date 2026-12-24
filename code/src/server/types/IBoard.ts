@@ -84,4 +84,6 @@ export interface IBoard extends BoardData {
 	highestPointsColumns(indexColumns: number[]): { indexColumn: number; highestPoint: number }[];
 	// Donne l'index d'une colonnes aléatoire
 	getRandomColumn(piece?: IPiece): number;
+	// retourne la Hauteur de chaque colonne si un element du tableau est egal a -1 c'est qu'il y a un probélme
+	getSpectrum(): number[];
 }

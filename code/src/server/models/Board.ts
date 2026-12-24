@@ -381,4 +381,11 @@ export class Board implements IBoard {
 		if (piece === undefined) return getRandomInt(1, this.realWidth - 2);
 		return getRandomInt(1, this.realWidth - piece.getWidth() - 1);
 	}
+
+	getSpectrum(): number[]{
+		const groundRow = this.realHeight - 1;
+		const columns = Array.from({ length: this.width }, (_, i) => i + 1);
+		const highestPoints = this.highestPointsColumns(columns).map(({highestPoint}) => highestPoint === -1 ? -1 : groundRow - highestPoint);
+		return highestPoints;
+	}
 }
