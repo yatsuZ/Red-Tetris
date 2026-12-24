@@ -16,6 +16,7 @@ import { testCreatePenaltyLine } from './Board/createPenaltyLine.js';
 import { testAddPenalty } from './Board/addPenalty.js';
 import { testHighestPointColumn } from './Board/highestPointColumn.js';
 import { testHighestPointsColumns } from './Board/highestPointsColumns.js';
+import { testGetSpectrum } from './Board/getSpectrum.js';
 import { testLineCellFall } from './Board/lineCellFall.js';
 import { testPositionHardDrop } from './Board/positionHardDrop.js';
 import { testPositionRotate } from './Board/positionRotate.js';
@@ -40,6 +41,7 @@ describe('Board', () => {
 	describe('addPenalty', testAddPenalty);
 	describe('highestPointColumn', testHighestPointColumn);
 	describe('highestPointsColumns', testHighestPointsColumns);
+	describe('getSpectrum', testGetSpectrum);
 	describe('lineCellFall', testLineCellFall);
 	describe('positionHardDrop', testPositionHardDrop);
 	describe('positionRotate', testPositionRotate);
