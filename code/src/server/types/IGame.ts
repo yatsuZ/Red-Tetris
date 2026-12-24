@@ -49,11 +49,15 @@ export interface IGame extends GameData {
 	// =====================================================
 
 	// Ajoute un joueur à la room, le premier arrivé devient host.
-	// FAIL si une manche est en cours ou si l'id est déjà dans la room
+	// FAIL si une manche est en cours ou si l'id est déjà dans la room. Lance une erreur si le nom est invalide.
+	// S'il arrive après la fin d'une manche, isAlive reste à false jusqu'au prochain start
 	addPlayer(playerId: number, name?: string): MethodResult;
 	// Retire un joueur, même en pleine manche. Si c'était l'host, le plus ancien joueur restant le remplace.
 	// FAIL si le joueur n'est pas dans la room
 	removePlayer(playerId: number): MethodResult;
+	// L'host (playerId) donne son rôle à un autre joueur, possible à tout moment.
+	// FAIL si le demandeur n'est pas l'host ou si le nouvel host n'est pas dans la room
+	transferHost(playerId: number, newHostId: number): MethodResult;
 	// Donne le nom et le spectre de tous les autres joueurs
 	getOpponents(playerId: number): OpponentView[];
 
